@@ -1,0 +1,14 @@
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+.vs/
+
+# Frontend
+node_modules/
+dist/
+
+# Assignment and the full sample (37 MB), copy it to data/ to import it
+task/
+data/sampledata.json

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TransformerMonitor.Api/TransformerMonitor.Api.csproj" />
+    <Project Path="src/TransformerMonitor.Data/TransformerMonitor.Data.csproj" />
+    <Project Path="src/TransformerMonitor.Importer/TransformerMonitor.Importer.csproj" />
+    <Project Path="src/TransformerMonitor.Migrator/TransformerMonitor.Migrator.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TransformerMonitor.Tests/TransformerMonitor.Tests.csproj" />
+  </Folder>
+</Solution>

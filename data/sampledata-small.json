@@ -1,0 +1,3402 @@
+[
+  {
+    "assetId": 1,
+    "name": "Oakham Grid T1",
+    "region": "York",
+    "health": "Fair",
+    "voltageReadings": [
+      {
+        "timestamp": "2026-09-29T23:00:00Z",
+        "voltage": "34764"
+      },
+      {
+        "timestamp": "2026-09-29T22:00:00Z",
+        "voltage": "32906"
+      },
+      {
+        "timestamp": "2026-09-29T21:00:00Z",
+        "voltage": "33904"
+      },
+      {
+        "timestamp": "2026-09-29T20:00:00Z",
+        "voltage": "33544"
+      },
+      {
+        "timestamp": "2026-09-29T19:00:00Z",
+        "voltage": "34309"
+      },
+      {
+        "timestamp": "2026-09-29T18:00:00Z",
+        "voltage": "34686"
+      },
+      {
+        "timestamp": "2026-09-29T17:00:00Z",
+        "voltage": "33131"
+      },
+      {
+        "timestamp": "2026-09-29T16:00:00Z",
+        "voltage": "33358"
+      },
+      {
+        "timestamp": "2026-09-29T15:00:00Z",
+        "voltage": "33457"
+      },
+      {
+        "timestamp": "2026-09-29T14:00:00Z",
+        "voltage": "33820"
+      },
+      {
+        "timestamp": "2026-09-29T13:00:00Z",
+        "voltage": "32926"
+      },
+      {
+        "timestamp": "2026-09-29T12:00:00Z",
+        "voltage": "33837"
+      },
+      {
+        "timestamp": "2026-09-29T11:00:00Z",
+        "voltage": "33269"
+      },
+      {
+        "timestamp": "2026-09-29T10:00:00Z",
+        "voltage": "33322"
+      },
+      {
+        "timestamp": "2026-09-29T09:00:00Z",
+        "voltage": "34329"
+      },
+      {
+        "timestamp": "2026-09-29T08:00:00Z",
+        "voltage": "33842"
+      },
+      {
+        "timestamp": "2026-09-29T07:00:00Z",
+        "voltage": "34685"
+      },
+      {
+        "timestamp": "2026-09-29T06:00:00Z",
+        "voltage": "35389"
+      },
+      {
+        "timestamp": "2026-09-29T05:00:00Z",
+        "voltage": "33536"
+      },
+      {
+        "timestamp": "2026-09-29T04:00:00Z",
+        "voltage": "34070"
+      },
+      {
+        "timestamp": "2026-09-29T03:00:00Z",
+        "voltage": "34261"
+      },
+      {
+        "timestamp": "2026-09-29T02:00:00Z",
+        "voltage": "33834"
+      },
+      {
+        "timestamp": "2026-09-29T01:00:00Z",
+        "voltage": "33949"
+      },
+      {
+        "timestamp": "2026-09-29T00:00:00Z",
+        "voltage": "32202"
+      },
+      {
+        "timestamp": "2026-09-28T23:00:00Z",
+        "voltage": "33654"
+      },
+      {
+        "timestamp": "2026-09-28T22:00:00Z",
+        "voltage": "33822"
+      },
+      {
+        "timestamp": "2026-09-28T21:00:00Z",
+        "voltage": "32245"
+      },
+      {
+        "timestamp": "2026-09-28T20:00:00Z",
+        "voltage": "33194"
+      },
+      {
+        "timestamp": "2026-09-28T19:00:00Z",
+        "voltage": "33172"
+      },
+      {
+        "timestamp": "2026-09-28T18:00:00Z",
+        "voltage": "33089"
+      },
+      {
+        "timestamp": "2026-09-28T17:00:00Z",
+        "voltage": "34130"
+      },
+      {
+        "timestamp": "2026-09-28T16:00:00Z",
+        "voltage": "32568"
+      },
+      {
+        "timestamp": "2026-09-28T15:00:00Z",
+        "voltage": "33171"
+      },
+      {
+        "timestamp": "2026-09-28T14:00:00Z",
+        "voltage": "33111"
+      },
+      {
+        "timestamp": "2026-09-28T13:00:00Z",
+        "voltage": "34014"
+      },
+      {
+        "timestamp": "2026-09-28T12:00:00Z",
+        "voltage": "34506"
+      },
+      {
+        "timestamp": "2026-09-28T11:00:00Z",
+        "voltage": "33355"
+      },
+      {
+        "timestamp": "2026-09-28T10:00:00Z",
+        "voltage": "34959"
+      },
+      {
+        "timestamp": "2026-09-28T09:00:00Z",
+        "voltage": "34246"
+      },
+      {
+        "timestamp": "2026-09-28T08:00:00Z",
+        "voltage": "34013"
+      },
+      {
+        "timestamp": "2026-09-28T07:00:00Z",
+        "voltage": "34123"
+      },
+      {
+        "timestamp": "2026-09-28T06:00:00Z",
+        "voltage": "33794"
+      },
+      {
+        "timestamp": "2026-09-28T05:00:00Z",
+        "voltage": "34052"
+      },
+      {
+        "timestamp": "2026-09-28T04:00:00Z",
+        "voltage": "35175"
+      },
+      {
+        "timestamp": "2026-09-28T03:00:00Z",
+        "voltage": "34206"
+      },
+      {
+        "timestamp": "2026-09-28T02:00:00Z",
+        "voltage": "34101"
+      },
+      {
+        "timestamp": "2026-09-28T01:00:00Z",
+        "voltage": "32799"
+      },
+      {
+        "timestamp": "2026-09-28T00:00:00Z",
+        "voltage": "33786"
+      },
+      {
+        "timestamp": "2026-09-27T23:00:00Z",
+        "voltage": "34249"
+      },
+      {
+        "timestamp": "2026-09-27T22:00:00Z",
+        "voltage": "33921"
+      },
+      {
+        "timestamp": "2026-09-27T21:00:00Z",
+        "voltage": "33272"
+      },
+      {
+        "timestamp": "2026-09-27T20:00:00Z",
+        "voltage": "31818"
+      },
+      {
+        "timestamp": "2026-09-27T19:00:00Z",
+        "voltage": "33487"
+      },
+      {
+        "timestamp": "2026-09-27T18:00:00Z",
+        "voltage": "33281"
+      },
+      {
+        "timestamp": "2026-09-27T17:00:00Z",
+        "voltage": "33580"
+      },
+      {
+        "timestamp": "2026-09-27T16:00:00Z",
+        "voltage": "33425"
+      },
+      {
+        "timestamp": "2026-09-27T15:00:00Z",
+        "voltage": "33674"
+      },
+      {
+        "timestamp": "2026-09-27T14:00:00Z",
+        "voltage": "33454"
+      },
+      {
+        "timestamp": "2026-09-27T13:00:00Z",
+        "voltage": "33810"
+      },
+      {
+        "timestamp": "2026-09-27T12:00:00Z",
+        "voltage": "33259"
+      },
+      {
+        "timestamp": "2026-09-27T11:00:00Z",
+        "voltage": "34805"
+      },
+      {
+        "timestamp": "2026-09-27T10:00:00Z",
+        "voltage": "33361"
+      },
+      {
+        "timestamp": "2026-09-27T09:00:00Z",
+        "voltage": "34306"
+      },
+      {
+        "timestamp": "2026-09-27T08:00:00Z",
+        "voltage": "34760"
+      },
+      {
+        "timestamp": "2026-09-27T07:00:00Z",
+        "voltage": "34626"
+      },
+      {
+        "timestamp": "2026-09-27T06:00:00Z",
+        "voltage": "33619"
+      },
+      {
+        "timestamp": "2026-09-27T05:00:00Z",
+        "voltage": "34099"
+      },
+      {
+        "timestamp": "2026-09-27T04:00:00Z",
+        "voltage": "34164"
+      },
+      {
+        "timestamp": "2026-09-27T03:00:00Z",
+        "voltage": "35444"
+      },
+      {
+        "timestamp": "2026-09-27T02:00:00Z",
+        "voltage": "33758"
+      },
+      {
+        "timestamp": "2026-09-27T01:00:00Z",
+        "voltage": "33666"
+      },
+      {
+        "timestamp": "2026-09-27T00:00:00Z",
+        "voltage": "32597"
+      },
+      {
+        "timestamp": "2026-09-26T23:00:00Z",
+        "voltage": "33849"
+      },
+      {
+        "timestamp": "2026-09-26T22:00:00Z",
+        "voltage": "33225"
+      },
+      {
+        "timestamp": "2026-09-26T21:00:00Z",
+        "voltage": "32922"
+      },
+      {
+        "timestamp": "2026-09-26T20:00:00Z",
+        "voltage": "33613"
+      },
+      {
+        "timestamp": "2026-09-26T19:00:00Z",
+        "voltage": "33080"
+      },
+      {
+        "timestamp": "2026-09-26T18:00:00Z",
+        "voltage": "33418"
+      },
+      {
+        "timestamp": "2026-09-26T17:00:00Z",
+        "voltage": "33373"
+      },
+      {
+        "timestamp": "2026-09-26T16:00:00Z",
+        "voltage": "33750"
+      },
+      {
+        "timestamp": "2026-09-26T15:00:00Z",
+        "voltage": "32761"
+      },
+      {
+        "timestamp": "2026-09-26T14:00:00Z",
+        "voltage": "34125"
+      },
+      {
+        "timestamp": "2026-09-26T13:00:00Z",
+        "voltage": "34160"
+      },
+      {
+        "timestamp": "2026-09-26T12:00:00Z",
+        "voltage": "33923"
+      },
+      {
+        "timestamp": "2026-09-26T11:00:00Z",
+        "voltage": "34570"
+      },
+      {
+        "timestamp": "2026-09-26T10:00:00Z",
+        "voltage": "35021"
+      },
+      {
+        "timestamp": "2026-09-26T09:00:00Z",
+        "voltage": "34205"
+      },
+      {
+        "timestamp": "2026-09-26T08:00:00Z",
+        "voltage": "34578"
+      },
+      {
+        "timestamp": "2026-09-26T07:00:00Z",
+        "voltage": "34896"
+      },
+      {
+        "timestamp": "2026-09-26T06:00:00Z",
+        "voltage": "33937"
+      },
+      {
+        "timestamp": "2026-09-26T05:00:00Z",
+        "voltage": "34758"
+      },
+      {
+        "timestamp": "2026-09-26T04:00:00Z",
+        "voltage": "35095"
+      },
+      {
+        "timestamp": "2026-09-26T03:00:00Z",
+        "voltage": "34127"
+      },
+      {
+        "timestamp": "2026-09-26T02:00:00Z",
+        "voltage": "34531"
+      },
+      {
+        "timestamp": "2026-09-26T01:00:00Z",
+        "voltage": "32252"
+      },
+      {
+        "timestamp": "2026-09-26T00:00:00Z",
+        "voltage": "33241"
+      },
+      {
+        "timestamp": "2026-09-25T23:00:00Z",
+        "voltage": "32795"
+      },
+      {
+        "timestamp": "2026-09-25T22:00:00Z",
+        "voltage": "33488"
+      },
+      {
+        "timestamp": "2026-09-25T21:00:00Z",
+        "voltage": "32842"
+      },
+      {
+        "timestamp": "2026-09-25T20:00:00Z",
+        "voltage": "32982"
+      },
+      {
+        "timestamp": "2026-09-25T19:00:00Z",
+        "voltage": "32715"
+      },
+      {
+        "timestamp": "2026-09-25T18:00:00Z",
+        "voltage": "33043"
+      },
+      {
+        "timestamp": "2026-09-25T17:00:00Z",
+        "voltage": "34045"
+      },
+      {
+        "timestamp": "2026-09-25T16:00:00Z",
+        "voltage": "32532"
+      },
+      {
+        "timestamp": "2026-09-25T15:00:00Z",
+        "voltage": "33570"
+      },
+      {
+        "timestamp": "2026-09-25T14:00:00Z",
+        "voltage": "33059"
+      },
+      {
+        "timestamp": "2026-09-25T13:00:00Z",
+        "voltage": "33986"
+      },
+      {
+        "timestamp": "2026-09-25T12:00:00Z",
+        "voltage": "34307"
+      },
+      {
+        "timestamp": "2026-09-25T11:00:00Z",
+        "voltage": "32931"
+      },
+      {
+        "timestamp": "2026-09-25T10:00:00Z",
+        "voltage": "34072"
+      },
+      {
+        "timestamp": "2026-09-25T09:00:00Z",
+        "voltage": "33692"
+      },
+      {
+        "timestamp": "2026-09-25T08:00:00Z",
+        "voltage": "34109"
+      },
+      {
+        "timestamp": "2026-09-25T07:00:00Z",
+        "voltage": "34893"
+      },
+      {
+        "timestamp": "2026-09-25T06:00:00Z",
+        "voltage": "33998"
+      },
+      {
+        "timestamp": "2026-09-25T05:00:00Z",
+        "voltage": "34199"
+      },
+      {
+        "timestamp": "2026-09-25T04:00:00Z",
+        "voltage": "33628"
+      },
+      {
+        "timestamp": "2026-09-25T03:00:00Z",
+        "voltage": "33014"
+      },
+      {
+        "timestamp": "2026-09-25T02:00:00Z",
+        "voltage": "34827"
+      },
+      {
+        "timestamp": "2026-09-25T01:00:00Z",
+        "voltage": "33679"
+      },
+      {
+        "timestamp": "2026-09-25T00:00:00Z",
+        "voltage": "32910"
+      },
+      {
+        "timestamp": "2026-09-24T23:00:00Z",
+        "voltage": "35216"
+      },
+      {
+        "timestamp": "2026-09-24T22:00:00Z",
+        "voltage": "33920"
+      },
+      {
+        "timestamp": "2026-09-24T21:00:00Z",
+        "voltage": "33620"
+      },
+      {
+        "timestamp": "2026-09-24T20:00:00Z",
+        "voltage": "34014"
+      },
+      {
+        "timestamp": "2026-09-24T19:00:00Z",
+        "voltage": "32604"
+      },
+      {
+        "timestamp": "2026-09-24T18:00:00Z",
+        "voltage": "33326"
+      },
+      {
+        "timestamp": "2026-09-24T17:00:00Z",
+        "voltage": "33444"
+      },
+      {
+        "timestamp": "2026-09-24T16:00:00Z",
+        "voltage": "33328"
+      },
+      {
+        "timestamp": "2026-09-24T15:00:00Z",
+        "voltage": "33844"
+      },
+      {
+        "timestamp": "2026-09-24T14:00:00Z",
+        "voltage": "34213"
+      },
+      {
+        "timestamp": "2026-09-24T13:00:00Z",
+        "voltage": "33442"
+      },
+      {
+        "timestamp": "2026-09-24T12:00:00Z",
+        "voltage": "33503"
+      },
+      {
+        "timestamp": "2026-09-24T11:00:00Z",
+        "voltage": "33664"
+      },
+      {
+        "timestamp": "2026-09-24T10:00:00Z",
+        "voltage": "34435"
+      },
+      {
+        "timestamp": "2026-09-24T09:00:00Z",
+        "voltage": "34467"
+      },
+      {
+        "timestamp": "2026-09-24T08:00:00Z",
+        "voltage": "34626"
+      },
+      {
+        "timestamp": "2026-09-24T07:00:00Z",
+        "voltage": "33863"
+      },
+      {
+        "timestamp": "2026-09-24T06:00:00Z",
+        "voltage": "34548"
+      },
+      {
+        "timestamp": "2026-09-24T05:00:00Z",
+        "voltage": "35186"
+      },
+      {
+        "timestamp": "2026-09-24T04:00:00Z",
+        "voltage": "34390"
+      },
+      {
+        "timestamp": "2026-09-24T03:00:00Z",
+        "voltage": "33570"
+      },
+      {
+        "timestamp": "2026-09-24T02:00:00Z",
+        "voltage": "32933"
+      },
+      {
+        "timestamp": "2026-09-24T01:00:00Z",
+        "voltage": "33478"
+      },
+      {
+        "timestamp": "2026-09-24T00:00:00Z",
+        "voltage": "34323"
+      },
+      {
+        "timestamp": "2026-09-23T23:00:00Z",
+        "voltage": "33753"
+      },
+      {
+        "timestamp": "2026-09-23T22:00:00Z",
+        "voltage": "33194"
+      },
+      {
+        "timestamp": "2026-09-23T21:00:00Z",
+        "voltage": "34057"
+      },
+      {
+        "timestamp": "2026-09-23T20:00:00Z",
+        "voltage": "34131"
+      },
+      {
+        "timestamp": "2026-09-23T19:00:00Z",
+        "voltage": "34243"
+      },
+      {
+        "timestamp": "2026-09-23T18:00:00Z",
+        "voltage": "32584"
+      },
+      {
+        "timestamp": "2026-09-23T17:00:00Z",
+        "voltage": "33114"
+      },
+      {
+        "timestamp": "2026-09-23T16:00:00Z",
+        "voltage": "33271"
+      },
+      {
+        "timestamp": "2026-09-23T15:00:00Z",
+        "voltage": "33938"
+      },
+      {
+        "timestamp": "2026-09-23T14:00:00Z",
+        "voltage": "34232"
+      },
+      {
+        "timestamp": "2026-09-23T13:00:00Z",
+        "voltage": "34246"
+      },
+      {
+        "timestamp": "2026-09-23T12:00:00Z",
+        "voltage": "34116"
+      },
+      {
+        "timestamp": "2026-09-23T11:00:00Z",
+        "voltage": "33831"
+      },
+      {
+        "timestamp": "2026-09-23T10:00:00Z",
+        "voltage": "34397"
+      },
+      {
+        "timestamp": "2026-09-23T09:00:00Z",
+        "voltage": "35428"
+      },
+      {
+        "timestamp": "2026-09-23T08:00:00Z",
+        "voltage": "34176"
+      },
+      {
+        "timestamp": "2026-09-23T07:00:00Z",
+        "voltage": "35222"
+      },
+      {
+        "timestamp": "2026-09-23T06:00:00Z",
+        "voltage": "35001"
+      },
+      {
+        "timestamp": "2026-09-23T05:00:00Z",
+        "voltage": "33746"
+      },
+      {
+        "timestamp": "2026-09-23T04:00:00Z",
+        "voltage": "33433"
+      },
+      {
+        "timestamp": "2026-09-23T03:00:00Z",
+        "voltage": "34159"
+      },
+      {
+        "timestamp": "2026-09-23T02:00:00Z",
+        "voltage": "34787"
+      },
+      {
+        "timestamp": "2026-09-23T01:00:00Z",
+        "voltage": "34749"
+      },
+      {
+        "timestamp": "2026-09-23T00:00:00Z",
+        "voltage": "34076"
+      }
+    ]
+  },
+  {
+    "assetId": 2,
+    "name": "Ditchwick Bulk Supply T4",
+    "region": "Aberdeen",
+    "health": "Good",
+    "voltageReadings": [
+      {
+        "timestamp": "2026-09-29T23:00:00Z",
+        "voltage": "32166"
+      },
+      {
+        "timestamp": "2026-09-29T22:00:00Z",
+        "voltage": "31679"
+      },
+      {
+        "timestamp": "2026-09-29T21:00:00Z",
+        "voltage": "31445"
+      },
+      {
+        "timestamp": "2026-09-29T20:00:00Z",
+        "voltage": "32132"
+      },
+      {
+        "timestamp": "2026-09-29T19:00:00Z",
+        "voltage": "31396"
+      },
+      {
+        "timestamp": "2026-09-29T18:00:00Z",
+        "voltage": "31324"
+      },
+      {
+        "timestamp": "2026-09-29T17:00:00Z",
+        "voltage": "31723"
+      },
+      {
+        "timestamp": "2026-09-29T16:00:00Z",
+        "voltage": "31199"
+      },
+      {
+        "timestamp": "2026-09-29T15:00:00Z",
+        "voltage": "31894"
+      },
+      {
+        "timestamp": "2026-09-29T14:00:00Z",
+        "voltage": "31318"
+      },
+      {
+        "timestamp": "2026-09-29T13:00:00Z",
+        "voltage": "31482"
+      },
+      {
+        "timestamp": "2026-09-29T12:00:00Z",
+        "voltage": "32718"
+      },
+      {
+        "timestamp": "2026-09-29T11:00:00Z",
+        "voltage": "32288"
+      },
+      {
+        "timestamp": "2026-09-29T10:00:00Z",
+        "voltage": "32532"
+      },
+      {
+        "timestamp": "2026-09-29T09:00:00Z",
+        "voltage": "33057"
+      },
+      {
+        "timestamp": "2026-09-29T08:00:00Z",
+        "voltage": "33033"
+      },
+      {
+        "timestamp": "2026-09-29T07:00:00Z",
+        "voltage": "33231"
+      },
+      {
+        "timestamp": "2026-09-29T06:00:00Z",
+        "voltage": "33667"
+      },
+      {
+        "timestamp": "2026-09-29T05:00:00Z",
+        "voltage": "33523"
+      },
+      {
+        "timestamp": "2026-09-29T04:00:00Z",
+        "voltage": "32890"
+      },
+      {
+        "timestamp": "2026-09-29T03:00:00Z",
+        "voltage": "33117"
+      },
+      {
+        "timestamp": "2026-09-29T02:00:00Z",
+        "voltage": "32135"
+      },
+      {
+        "timestamp": "2026-09-29T01:00:00Z",
+        "voltage": "32616"
+      },
+      {
+        "timestamp": "2026-09-29T00:00:00Z",
+        "voltage": "32053"
+      },
+      {
+        "timestamp": "2026-09-28T23:00:00Z",
+        "voltage": "32109"
+      },
+      {
+        "timestamp": "2026-09-28T22:00:00Z",
+        "voltage": "31495"
+      },
+      {
+        "timestamp": "2026-09-28T21:00:00Z",
+        "voltage": "31286"
+      },
+      {
+        "timestamp": "2026-09-28T20:00:00Z",
+        "voltage": "31423"
+      },
+      {
+        "timestamp": "2026-09-28T19:00:00Z",
+        "voltage": "30895"
+      },
+      {
+        "timestamp": "2026-09-28T18:00:00Z",
+        "voltage": "31155"
+      },
+      {
+        "timestamp": "2026-09-28T17:00:00Z",
+        "voltage": "31472"
+      },
+      {
+        "timestamp": "2026-09-28T16:00:00Z",
+        "voltage": "31005"
+      },
+      {
+        "timestamp": "2026-09-28T15:00:00Z",
+        "voltage": "32166"
+      },
+      {
+        "timestamp": "2026-09-28T14:00:00Z",
+        "voltage": "31723"
+      },
+      {
+        "timestamp": "2026-09-28T13:00:00Z",
+        "voltage": "32160"
+      },
+      {
+        "timestamp": "2026-09-28T12:00:00Z",
+        "voltage": "31958"
+      },
+      {
+        "timestamp": "2026-09-28T11:00:00Z",
+        "voltage": "32930"
+      },
+      {
+        "timestamp": "2026-09-28T10:00:00Z",
+        "voltage": "32567"
+      },
+      {
+        "timestamp": "2026-09-28T09:00:00Z",
+        "voltage": "32847"
+      },
+      {
+        "timestamp": "2026-09-28T08:00:00Z",
+        "voltage": "32569"
+      },
+      {
+        "timestamp": "2026-09-28T07:00:00Z",
+        "voltage": "33241"
+      },
+      {
+        "timestamp": "2026-09-28T06:00:00Z",
+        "voltage": "33438"
+      },
+      {
+        "timestamp": "2026-09-28T05:00:00Z",
+        "voltage": "33291"
+      },
+      {
+        "timestamp": "2026-09-28T04:00:00Z",
+        "voltage": "33075"
+      },
+      {
+        "timestamp": "2026-09-28T03:00:00Z",
+        "voltage": "32552"
+      },
+      {
+        "timestamp": "2026-09-28T02:00:00Z",
+        "voltage": "32903"
+      },
+      {
+        "timestamp": "2026-09-28T01:00:00Z",
+        "voltage": "32151"
+      },
+      {
+        "timestamp": "2026-09-28T00:00:00Z",
+        "voltage": "32379"
+      },
+      {
+        "timestamp": "2026-09-27T23:00:00Z",
+        "voltage": "31752"
+      },
+      {
+        "timestamp": "2026-09-27T22:00:00Z",
+        "voltage": "31342"
+      },
+      {
+        "timestamp": "2026-09-27T21:00:00Z",
+        "voltage": "31564"
+      },
+      {
+        "timestamp": "2026-09-27T20:00:00Z",
+        "voltage": "31159"
+      },
+      {
+        "timestamp": "2026-09-27T19:00:00Z",
+        "voltage": "31475"
+      },
+      {
+        "timestamp": "2026-09-27T18:00:00Z",
+        "voltage": "30612"
+      },
+      {
+        "timestamp": "2026-09-27T17:00:00Z",
+        "voltage": "31493"
+      },
+      {
+        "timestamp": "2026-09-27T16:00:00Z",
+        "voltage": "31245"
+      },
+      {
+        "timestamp": "2026-09-27T15:00:00Z",
+        "voltage": "31427"
+      },
+      {
+        "timestamp": "2026-09-27T14:00:00Z",
+        "voltage": "31973"
+      },
+      {
+        "timestamp": "2026-09-27T13:00:00Z",
+        "voltage": "32137"
+      },
+      {
+        "timestamp": "2026-09-27T12:00:00Z",
+        "voltage": "32273"
+      },
+      {
+        "timestamp": "2026-09-27T11:00:00Z",
+        "voltage": "32582"
+      },
+      {
+        "timestamp": "2026-09-27T10:00:00Z",
+        "voltage": "32848"
+      },
+      {
+        "timestamp": "2026-09-27T09:00:00Z",
+        "voltage": "32709"
+      },
+      {
+        "timestamp": "2026-09-27T08:00:00Z",
+        "voltage": "32870"
+      },
+      {
+        "timestamp": "2026-09-27T07:00:00Z",
+        "voltage": "33280"
+      },
+      {
+        "timestamp": "2026-09-27T06:00:00Z",
+        "voltage": "33109"
+      },
+      {
+        "timestamp": "2026-09-27T05:00:00Z",
+        "voltage": "32647"
+      },
+      {
+        "timestamp": "2026-09-27T04:00:00Z",
+        "voltage": "33659"
+      },
+      {
+        "timestamp": "2026-09-27T03:00:00Z",
+        "voltage": "33039"
+      },
+      {
+        "timestamp": "2026-09-27T02:00:00Z",
+        "voltage": "33091"
+      },
+      {
+        "timestamp": "2026-09-27T01:00:00Z",
+        "voltage": "31971"
+      },
+      {
+        "timestamp": "2026-09-27T00:00:00Z",
+        "voltage": "32083"
+      },
+      {
+        "timestamp": "2026-09-26T23:00:00Z",
+        "voltage": "32054"
+      },
+      {
+        "timestamp": "2026-09-26T22:00:00Z",
+        "voltage": "31126"
+      },
+      {
+        "timestamp": "2026-09-26T21:00:00Z",
+        "voltage": "31738"
+      },
+      {
+        "timestamp": "2026-09-26T20:00:00Z",
+        "voltage": "31708"
+      },
+      {
+        "timestamp": "2026-09-26T19:00:00Z",
+        "voltage": "31236"
+      },
+      {
+        "timestamp": "2026-09-26T18:00:00Z",
+        "voltage": "31655"
+      },
+      {
+        "timestamp": "2026-09-26T17:00:00Z",
+        "voltage": "30783"
+      },
+      {
+        "timestamp": "2026-09-26T16:00:00Z",
+        "voltage": "31532"
+      },
+      {
+        "timestamp": "2026-09-26T15:00:00Z",
+        "voltage": "31770"
+      },
+      {
+        "timestamp": "2026-09-26T14:00:00Z",
+        "voltage": "31652"
+      },
+      {
+        "timestamp": "2026-09-26T13:00:00Z",
+        "voltage": "32258"
+      },
+      {
+        "timestamp": "2026-09-26T12:00:00Z",
+        "voltage": "32133"
+      },
+      {
+        "timestamp": "2026-09-26T11:00:00Z",
+        "voltage": "31931"
+      },
+      {
+        "timestamp": "2026-09-26T10:00:00Z",
+        "voltage": "32557"
+      },
+      {
+        "timestamp": "2026-09-26T09:00:00Z",
+        "voltage": "32733"
+      },
+      {
+        "timestamp": "2026-09-26T08:00:00Z",
+        "voltage": "33171"
+      },
+      {
+        "timestamp": "2026-09-26T07:00:00Z",
+        "voltage": "33189"
+      },
+      {
+        "timestamp": "2026-09-26T06:00:00Z",
+        "voltage": "33537"
+      },
+      {
+        "timestamp": "2026-09-26T05:00:00Z",
+        "voltage": "33260"
+      },
+      {
+        "timestamp": "2026-09-26T04:00:00Z",
+        "voltage": "32860"
+      },
+      {
+        "timestamp": "2026-09-26T03:00:00Z",
+        "voltage": "32443"
+      },
+      {
+        "timestamp": "2026-09-26T02:00:00Z",
+        "voltage": "32820"
+      },
+      {
+        "timestamp": "2026-09-26T01:00:00Z",
+        "voltage": "32419"
+      },
+      {
+        "timestamp": "2026-09-26T00:00:00Z",
+        "voltage": "32471"
+      },
+      {
+        "timestamp": "2026-09-25T23:00:00Z",
+        "voltage": "31750"
+      },
+      {
+        "timestamp": "2026-09-25T22:00:00Z",
+        "voltage": "32010"
+      },
+      {
+        "timestamp": "2026-09-25T21:00:00Z",
+        "voltage": "31355"
+      },
+      {
+        "timestamp": "2026-09-25T20:00:00Z",
+        "voltage": "31271"
+      },
+      {
+        "timestamp": "2026-09-25T19:00:00Z",
+        "voltage": "31333"
+      },
+      {
+        "timestamp": "2026-09-25T18:00:00Z",
+        "voltage": "31671"
+      },
+      {
+        "timestamp": "2026-09-25T17:00:00Z",
+        "voltage": "31007"
+      },
+      {
+        "timestamp": "2026-09-25T16:00:00Z",
+        "voltage": "31542"
+      },
+      {
+        "timestamp": "2026-09-25T15:00:00Z",
+        "voltage": "31260"
+      },
+      {
+        "timestamp": "2026-09-25T14:00:00Z",
+        "voltage": "32249"
+      },
+      {
+        "timestamp": "2026-09-25T13:00:00Z",
+        "voltage": "32064"
+      },
+      {
+        "timestamp": "2026-09-25T12:00:00Z",
+        "voltage": "31686"
+      },
+      {
+        "timestamp": "2026-09-25T11:00:00Z",
+        "voltage": "32116"
+      },
+      {
+        "timestamp": "2026-09-25T10:00:00Z",
+        "voltage": "32457"
+      },
+      {
+        "timestamp": "2026-09-25T09:00:00Z",
+        "voltage": "32498"
+      },
+      {
+        "timestamp": "2026-09-25T08:00:00Z",
+        "voltage": "32609"
+      },
+      {
+        "timestamp": "2026-09-25T07:00:00Z",
+        "voltage": "33551"
+      },
+      {
+        "timestamp": "2026-09-25T06:00:00Z",
+        "voltage": "32897"
+      },
+      {
+        "timestamp": "2026-09-25T05:00:00Z",
+        "voltage": "33177"
+      },
+      {
+        "timestamp": "2026-09-25T04:00:00Z",
+        "voltage": "32900"
+      },
+      {
+        "timestamp": "2026-09-25T03:00:00Z",
+        "voltage": "32813"
+      },
+      {
+        "timestamp": "2026-09-25T02:00:00Z",
+        "voltage": "32364"
+      },
+      {
+        "timestamp": "2026-09-25T01:00:00Z",
+        "voltage": "32031"
+      },
+      {
+        "timestamp": "2026-09-25T00:00:00Z",
+        "voltage": "32089"
+      },
+      {
+        "timestamp": "2026-09-24T23:00:00Z",
+        "voltage": "31655"
+      },
+      {
+        "timestamp": "2026-09-24T22:00:00Z",
+        "voltage": "31449"
+      },
+      {
+        "timestamp": "2026-09-24T21:00:00Z",
+        "voltage": "31510"
+      },
+      {
+        "timestamp": "2026-09-24T20:00:00Z",
+        "voltage": "31157"
+      },
+      {
+        "timestamp": "2026-09-24T19:00:00Z",
+        "voltage": "31934"
+      },
+      {
+        "timestamp": "2026-09-24T18:00:00Z",
+        "voltage": "30920"
+      },
+      {
+        "timestamp": "2026-09-24T17:00:00Z",
+        "voltage": "31816"
+      },
+      {
+        "timestamp": "2026-09-24T16:00:00Z",
+        "voltage": "31298"
+      },
+      {
+        "timestamp": "2026-09-24T15:00:00Z",
+        "voltage": "31806"
+      },
+      {
+        "timestamp": "2026-09-24T14:00:00Z",
+        "voltage": "31602"
+      },
+      {
+        "timestamp": "2026-09-24T13:00:00Z",
+        "voltage": "32036"
+      },
+      {
+        "timestamp": "2026-09-24T12:00:00Z",
+        "voltage": "32039"
+      },
+      {
+        "timestamp": "2026-09-24T11:00:00Z",
+        "voltage": "32643"
+      },
+      {
+        "timestamp": "2026-09-24T10:00:00Z",
+        "voltage": "32567"
+      },
+      {
+        "timestamp": "2026-09-24T09:00:00Z",
+        "voltage": "32951"
+      },
+      {
+        "timestamp": "2026-09-24T08:00:00Z",
+        "voltage": "33264"
+      },
+      {
+        "timestamp": "2026-09-24T07:00:00Z",
+        "voltage": "33192"
+      },
+      {
+        "timestamp": "2026-09-24T06:00:00Z",
+        "voltage": "33255"
+      },
+      {
+        "timestamp": "2026-09-24T05:00:00Z",
+        "voltage": "32906"
+      },
+      {
+        "timestamp": "2026-09-24T04:00:00Z",
+        "voltage": "32919"
+      },
+      {
+        "timestamp": "2026-09-24T03:00:00Z",
+        "voltage": "32584"
+      },
+      {
+        "timestamp": "2026-09-24T02:00:00Z",
+        "voltage": "32520"
+      },
+      {
+        "timestamp": "2026-09-24T01:00:00Z",
+        "voltage": "32512"
+      },
+      {
+        "timestamp": "2026-09-24T00:00:00Z",
+        "voltage": "32380"
+      },
+      {
+        "timestamp": "2026-09-23T23:00:00Z",
+        "voltage": "31747"
+      },
+      {
+        "timestamp": "2026-09-23T22:00:00Z",
+        "voltage": "31568"
+      },
+      {
+        "timestamp": "2026-09-23T21:00:00Z",
+        "voltage": "31447"
+      },
+      {
+        "timestamp": "2026-09-23T20:00:00Z",
+        "voltage": "31253"
+      },
+      {
+        "timestamp": "2026-09-23T19:00:00Z",
+        "voltage": "31525"
+      },
+      {
+        "timestamp": "2026-09-23T18:00:00Z",
+        "voltage": "31515"
+      },
+      {
+        "timestamp": "2026-09-23T17:00:00Z",
+        "voltage": "31305"
+      },
+      {
+        "timestamp": "2026-09-23T16:00:00Z",
+        "voltage": "31181"
+      },
+      {
+        "timestamp": "2026-09-23T15:00:00Z",
+        "voltage": "32056"
+      },
+      {
+        "timestamp": "2026-09-23T14:00:00Z",
+        "voltage": "31825"
+      },
+      {
+        "timestamp": "2026-09-23T13:00:00Z",
+        "voltage": "31517"
+      },
+      {
+        "timestamp": "2026-09-23T12:00:00Z",
+        "voltage": "32358"
+      },
+      {
+        "timestamp": "2026-09-23T11:00:00Z",
+        "voltage": "32188"
+      },
+      {
+        "timestamp": "2026-09-23T10:00:00Z",
+        "voltage": "32912"
+      },
+      {
+        "timestamp": "2026-09-23T09:00:00Z",
+        "voltage": "32500"
+      },
+      {
+        "timestamp": "2026-09-23T08:00:00Z",
+        "voltage": "33126"
+      },
+      {
+        "timestamp": "2026-09-23T07:00:00Z",
+        "voltage": "33097"
+      },
+      {
+        "timestamp": "2026-09-23T06:00:00Z",
+        "voltage": "33228"
+      },
+      {
+        "timestamp": "2026-09-23T05:00:00Z",
+        "voltage": "33423"
+      },
+      {
+        "timestamp": "2026-09-23T04:00:00Z",
+        "voltage": "33132"
+      },
+      {
+        "timestamp": "2026-09-23T03:00:00Z",
+        "voltage": "32612"
+      },
+      {
+        "timestamp": "2026-09-23T02:00:00Z",
+        "voltage": "33372"
+      },
+      {
+        "timestamp": "2026-09-23T01:00:00Z",
+        "voltage": "32488"
+      },
+      {
+        "timestamp": "2026-09-23T00:00:00Z",
+        "voltage": "32442"
+      }
+    ]
+  },
+  {
+    "assetId": 3,
+    "name": "Crowby Primary T2",
+    "region": "Aberdeen",
+    "health": "Good",
+    "voltageReadings": [
+      {
+        "timestamp": "2026-09-29T23:00:00Z",
+        "voltage": "33742"
+      },
+      {
+        "timestamp": "2026-09-29T22:00:00Z",
+        "voltage": "32680"
+      },
+      {
+        "timestamp": "2026-09-29T21:00:00Z",
+        "voltage": "33239"
+      },
+      {
+        "timestamp": "2026-09-29T20:00:00Z",
+        "voltage": "32716"
+      },
+      {
+        "timestamp": "2026-09-29T19:00:00Z",
+        "voltage": "32687"
+      },
+      {
+        "timestamp": "2026-09-29T18:00:00Z",
+        "voltage": "33042"
+      },
+      {
+        "timestamp": "2026-09-29T17:00:00Z",
+        "voltage": "32932"
+      },
+      {
+        "timestamp": "2026-09-29T16:00:00Z",
+        "voltage": "33022"
+      },
+      {
+        "timestamp": "2026-09-29T15:00:00Z",
+        "voltage": "32218"
+      },
+      {
+        "timestamp": "2026-09-29T14:00:00Z",
+        "voltage": "32669"
+      },
+      {
+        "timestamp": "2026-09-29T13:00:00Z",
+        "voltage": "33333"
+      },
+      {
+        "timestamp": "2026-09-29T12:00:00Z",
+        "voltage": "33549"
+      },
+      {
+        "timestamp": "2026-09-29T11:00:00Z",
+        "voltage": "33860"
+      },
+      {
+        "timestamp": "2026-09-29T10:00:00Z",
+        "voltage": "34514"
+      },
+      {
+        "timestamp": "2026-09-29T09:00:00Z",
+        "voltage": "34883"
+      },
+      {
+        "timestamp": "2026-09-29T08:00:00Z",
+        "voltage": "34435"
+      },
+      {
+        "timestamp": "2026-09-29T07:00:00Z",
+        "voltage": "34156"
+      },
+      {
+        "timestamp": "2026-09-29T06:00:00Z",
+        "voltage": "34707"
+      },
+      {
+        "timestamp": "2026-09-29T05:00:00Z",
+        "voltage": "34644"
+      },
+      {
+        "timestamp": "2026-09-29T04:00:00Z",
+        "voltage": "34250"
+      },
+      {
+        "timestamp": "2026-09-29T03:00:00Z",
+        "voltage": "34356"
+      },
+      {
+        "timestamp": "2026-09-29T02:00:00Z",
+        "voltage": "34196"
+      },
+      {
+        "timestamp": "2026-09-29T01:00:00Z",
+        "voltage": "34279"
+      },
+      {
+        "timestamp": "2026-09-29T00:00:00Z",
+        "voltage": "33925"
+      },
+      {
+        "timestamp": "2026-09-28T23:00:00Z",
+        "voltage": "33139"
+      },
+      {
+        "timestamp": "2026-09-28T22:00:00Z",
+        "voltage": "33400"
+      },
+      {
+        "timestamp": "2026-09-28T21:00:00Z",
+        "voltage": "33148"
+      },
+      {
+        "timestamp": "2026-09-28T20:00:00Z",
+        "voltage": "32557"
+      },
+      {
+        "timestamp": "2026-09-28T19:00:00Z",
+        "voltage": "32746"
+      },
+      {
+        "timestamp": "2026-09-28T18:00:00Z",
+        "voltage": "32854"
+      },
+      {
+        "timestamp": "2026-09-28T17:00:00Z",
+        "voltage": "32925"
+      },
+      {
+        "timestamp": "2026-09-28T16:00:00Z",
+        "voltage": "32977"
+      },
+      {
+        "timestamp": "2026-09-28T15:00:00Z",
+        "voltage": "33099"
+      },
+      {
+        "timestamp": "2026-09-28T14:00:00Z",
+        "voltage": "33412"
+      },
+      {
+        "timestamp": "2026-09-28T13:00:00Z",
+        "voltage": "33046"
+      },
+      {
+        "timestamp": "2026-09-28T12:00:00Z",
+        "voltage": "33256"
+      },
+      {
+        "timestamp": "2026-09-28T11:00:00Z",
+        "voltage": "33775"
+      },
+      {
+        "timestamp": "2026-09-28T10:00:00Z",
+        "voltage": "34238"
+      },
+      {
+        "timestamp": "2026-09-28T09:00:00Z",
+        "voltage": "34256"
+      },
+      {
+        "timestamp": "2026-09-28T08:00:00Z",
+        "voltage": "34812"
+      },
+      {
+        "timestamp": "2026-09-28T07:00:00Z",
+        "voltage": "35063"
+      },
+      {
+        "timestamp": "2026-09-28T06:00:00Z",
+        "voltage": "34755"
+      },
+      {
+        "timestamp": "2026-09-28T05:00:00Z",
+        "voltage": "34765"
+      },
+      {
+        "timestamp": "2026-09-28T04:00:00Z",
+        "voltage": "34664"
+      },
+      {
+        "timestamp": "2026-09-28T03:00:00Z",
+        "voltage": "34470"
+      },
+      {
+        "timestamp": "2026-09-28T02:00:00Z",
+        "voltage": "34559"
+      },
+      {
+        "timestamp": "2026-09-28T01:00:00Z",
+        "voltage": "33586"
+      },
+      {
+        "timestamp": "2026-09-28T00:00:00Z",
+        "voltage": "33559"
+      },
+      {
+        "timestamp": "2026-09-27T23:00:00Z",
+        "voltage": "33866"
+      },
+      {
+        "timestamp": "2026-09-27T22:00:00Z",
+        "voltage": "33079"
+      },
+      {
+        "timestamp": "2026-09-27T21:00:00Z",
+        "voltage": "33092"
+      },
+      {
+        "timestamp": "2026-09-27T20:00:00Z",
+        "voltage": "33043"
+      },
+      {
+        "timestamp": "2026-09-27T19:00:00Z",
+        "voltage": "32662"
+      },
+      {
+        "timestamp": "2026-09-27T18:00:00Z",
+        "voltage": "32449"
+      },
+      {
+        "timestamp": "2026-09-27T17:00:00Z",
+        "voltage": "32276"
+      },
+      {
+        "timestamp": "2026-09-27T16:00:00Z",
+        "voltage": "33063"
+      },
+      {
+        "timestamp": "2026-09-27T15:00:00Z",
+        "voltage": "33356"
+      },
+      {
+        "timestamp": "2026-09-27T14:00:00Z",
+        "voltage": "33318"
+      },
+      {
+        "timestamp": "2026-09-27T13:00:00Z",
+        "voltage": "33737"
+      },
+      {
+        "timestamp": "2026-09-27T12:00:00Z",
+        "voltage": "33746"
+      },
+      {
+        "timestamp": "2026-09-27T11:00:00Z",
+        "voltage": "33935"
+      },
+      {
+        "timestamp": "2026-09-27T10:00:00Z",
+        "voltage": "34243"
+      },
+      {
+        "timestamp": "2026-09-27T09:00:00Z",
+        "voltage": "34539"
+      },
+      {
+        "timestamp": "2026-09-27T08:00:00Z",
+        "voltage": "34490"
+      },
+      {
+        "timestamp": "2026-09-27T07:00:00Z",
+        "voltage": "34336"
+      },
+      {
+        "timestamp": "2026-09-27T06:00:00Z",
+        "voltage": "34342"
+      },
+      {
+        "timestamp": "2026-09-27T05:00:00Z",
+        "voltage": "34908"
+      },
+      {
+        "timestamp": "2026-09-27T04:00:00Z",
+        "voltage": "34731"
+      },
+      {
+        "timestamp": "2026-09-27T03:00:00Z",
+        "voltage": "34265"
+      },
+      {
+        "timestamp": "2026-09-27T02:00:00Z",
+        "voltage": "34715"
+      },
+      {
+        "timestamp": "2026-09-27T01:00:00Z",
+        "voltage": "34413"
+      },
+      {
+        "timestamp": "2026-09-27T00:00:00Z",
+        "voltage": "33486"
+      },
+      {
+        "timestamp": "2026-09-26T23:00:00Z",
+        "voltage": "33119"
+      },
+      {
+        "timestamp": "2026-09-26T22:00:00Z",
+        "voltage": "32963"
+      },
+      {
+        "timestamp": "2026-09-26T21:00:00Z",
+        "voltage": "32944"
+      },
+      {
+        "timestamp": "2026-09-26T20:00:00Z",
+        "voltage": "32770"
+      },
+      {
+        "timestamp": "2026-09-26T19:00:00Z",
+        "voltage": "32965"
+      },
+      {
+        "timestamp": "2026-09-26T18:00:00Z",
+        "voltage": "32953"
+      },
+      {
+        "timestamp": "2026-09-26T17:00:00Z",
+        "voltage": "32870"
+      },
+      {
+        "timestamp": "2026-09-26T16:00:00Z",
+        "voltage": "32434"
+      },
+      {
+        "timestamp": "2026-09-26T15:00:00Z",
+        "voltage": "33312"
+      },
+      {
+        "timestamp": "2026-09-26T14:00:00Z",
+        "voltage": "33193"
+      },
+      {
+        "timestamp": "2026-09-26T13:00:00Z",
+        "voltage": "33443"
+      },
+      {
+        "timestamp": "2026-09-26T12:00:00Z",
+        "voltage": "33809"
+      },
+      {
+        "timestamp": "2026-09-26T11:00:00Z",
+        "voltage": "33720"
+      },
+      {
+        "timestamp": "2026-09-26T10:00:00Z",
+        "voltage": "34220"
+      },
+      {
+        "timestamp": "2026-09-26T09:00:00Z",
+        "voltage": "34642"
+      },
+      {
+        "timestamp": "2026-09-26T08:00:00Z",
+        "voltage": "34544"
+      },
+      {
+        "timestamp": "2026-09-26T07:00:00Z",
+        "voltage": "34520"
+      },
+      {
+        "timestamp": "2026-09-26T06:00:00Z",
+        "voltage": "34595"
+      },
+      {
+        "timestamp": "2026-09-26T05:00:00Z",
+        "voltage": "34818"
+      },
+      {
+        "timestamp": "2026-09-26T04:00:00Z",
+        "voltage": "34702"
+      },
+      {
+        "timestamp": "2026-09-26T03:00:00Z",
+        "voltage": "33755"
+      },
+      {
+        "timestamp": "2026-09-26T02:00:00Z",
+        "voltage": "34353"
+      },
+      {
+        "timestamp": "2026-09-26T01:00:00Z",
+        "voltage": "34260"
+      },
+      {
+        "timestamp": "2026-09-26T00:00:00Z",
+        "voltage": "33417"
+      },
+      {
+        "timestamp": "2026-09-25T23:00:00Z",
+        "voltage": "34029"
+      },
+      {
+        "timestamp": "2026-09-25T22:00:00Z",
+        "voltage": "33389"
+      },
+      {
+        "timestamp": "2026-09-25T21:00:00Z",
+        "voltage": "32662"
+      },
+      {
+        "timestamp": "2026-09-25T20:00:00Z",
+        "voltage": "33042"
+      },
+      {
+        "timestamp": "2026-09-25T19:00:00Z",
+        "voltage": "33093"
+      },
+      {
+        "timestamp": "2026-09-25T18:00:00Z",
+        "voltage": "32335"
+      },
+      {
+        "timestamp": "2026-09-25T17:00:00Z",
+        "voltage": "32991"
+      },
+      {
+        "timestamp": "2026-09-25T16:00:00Z",
+        "voltage": "32897"
+      },
+      {
+        "timestamp": "2026-09-25T15:00:00Z",
+        "voltage": "32953"
+      },
+      {
+        "timestamp": "2026-09-25T14:00:00Z",
+        "voltage": "33383"
+      },
+      {
+        "timestamp": "2026-09-25T13:00:00Z",
+        "voltage": "33959"
+      },
+      {
+        "timestamp": "2026-09-25T12:00:00Z",
+        "voltage": "34305"
+      },
+      {
+        "timestamp": "2026-09-25T11:00:00Z",
+        "voltage": "33903"
+      },
+      {
+        "timestamp": "2026-09-25T10:00:00Z",
+        "voltage": "33799"
+      },
+      {
+        "timestamp": "2026-09-25T09:00:00Z",
+        "voltage": "33821"
+      },
+      {
+        "timestamp": "2026-09-25T08:00:00Z",
+        "voltage": "34449"
+      },
+      {
+        "timestamp": "2026-09-25T07:00:00Z",
+        "voltage": "34463"
+      },
+      {
+        "timestamp": "2026-09-25T06:00:00Z",
+        "voltage": "34270"
+      },
+      {
+        "timestamp": "2026-09-25T05:00:00Z",
+        "voltage": "34837"
+      },
+      {
+        "timestamp": "2026-09-25T04:00:00Z",
+        "voltage": "34620"
+      },
+      {
+        "timestamp": "2026-09-25T03:00:00Z",
+        "voltage": "34467"
+      },
+      {
+        "timestamp": "2026-09-25T02:00:00Z",
+        "voltage": "34131"
+      },
+      {
+        "timestamp": "2026-09-25T01:00:00Z",
+        "voltage": "33407"
+      },
+      {
+        "timestamp": "2026-09-25T00:00:00Z",
+        "voltage": "33685"
+      },
+      {
+        "timestamp": "2026-09-24T23:00:00Z",
+        "voltage": "33831"
+      },
+      {
+        "timestamp": "2026-09-24T22:00:00Z",
+        "voltage": "33172"
+      },
+      {
+        "timestamp": "2026-09-24T21:00:00Z",
+        "voltage": "33706"
+      },
+      {
+        "timestamp": "2026-09-24T20:00:00Z",
+        "voltage": "33024"
+      },
+      {
+        "timestamp": "2026-09-24T19:00:00Z",
+        "voltage": "32454"
+      },
+      {
+        "timestamp": "2026-09-24T18:00:00Z",
+        "voltage": "33185"
+      },
+      {
+        "timestamp": "2026-09-24T17:00:00Z",
+        "voltage": "31993"
+      },
+      {
+        "timestamp": "2026-09-24T16:00:00Z",
+        "voltage": "33225"
+      },
+      {
+        "timestamp": "2026-09-24T15:00:00Z",
+        "voltage": "33178"
+      },
+      {
+        "timestamp": "2026-09-24T14:00:00Z",
+        "voltage": "33548"
+      },
+      {
+        "timestamp": "2026-09-24T13:00:00Z",
+        "voltage": "33727"
+      },
+      {
+        "timestamp": "2026-09-24T12:00:00Z",
+        "voltage": "33470"
+      },
+      {
+        "timestamp": "2026-09-24T11:00:00Z",
+        "voltage": "33984"
+      },
+      {
+        "timestamp": "2026-09-24T10:00:00Z",
+        "voltage": "34328"
+      },
+      {
+        "timestamp": "2026-09-24T09:00:00Z",
+        "voltage": "34327"
+      },
+      {
+        "timestamp": "2026-09-24T08:00:00Z",
+        "voltage": "34261"
+      },
+      {
+        "timestamp": "2026-09-24T07:00:00Z",
+        "voltage": "34464"
+      },
+      {
+        "timestamp": "2026-09-24T06:00:00Z",
+        "voltage": "34914"
+      },
+      {
+        "timestamp": "2026-09-24T05:00:00Z",
+        "voltage": "34754"
+      },
+      {
+        "timestamp": "2026-09-24T04:00:00Z",
+        "voltage": "34449"
+      },
+      {
+        "timestamp": "2026-09-24T03:00:00Z",
+        "voltage": "34573"
+      },
+      {
+        "timestamp": "2026-09-24T02:00:00Z",
+        "voltage": "34307"
+      },
+      {
+        "timestamp": "2026-09-24T01:00:00Z",
+        "voltage": "33850"
+      },
+      {
+        "timestamp": "2026-09-24T00:00:00Z",
+        "voltage": "33330"
+      },
+      {
+        "timestamp": "2026-09-23T23:00:00Z",
+        "voltage": "33644"
+      },
+      {
+        "timestamp": "2026-09-23T22:00:00Z",
+        "voltage": "33764"
+      },
+      {
+        "timestamp": "2026-09-23T21:00:00Z",
+        "voltage": "33301"
+      },
+      {
+        "timestamp": "2026-09-23T20:00:00Z",
+        "voltage": "33331"
+      },
+      {
+        "timestamp": "2026-09-23T19:00:00Z",
+        "voltage": "33235"
+      },
+      {
+        "timestamp": "2026-09-23T18:00:00Z",
+        "voltage": "32585"
+      },
+      {
+        "timestamp": "2026-09-23T17:00:00Z",
+        "voltage": "33018"
+      },
+      {
+        "timestamp": "2026-09-23T16:00:00Z",
+        "voltage": "32814"
+      },
+      {
+        "timestamp": "2026-09-23T15:00:00Z",
+        "voltage": "33502"
+      },
+      {
+        "timestamp": "2026-09-23T14:00:00Z",
+        "voltage": "33783"
+      },
+      {
+        "timestamp": "2026-09-23T13:00:00Z",
+        "voltage": "33574"
+      },
+      {
+        "timestamp": "2026-09-23T12:00:00Z",
+        "voltage": "34035"
+      },
+      {
+        "timestamp": "2026-09-23T11:00:00Z",
+        "voltage": "33806"
+      },
+      {
+        "timestamp": "2026-09-23T10:00:00Z",
+        "voltage": "34276"
+      },
+      {
+        "timestamp": "2026-09-23T09:00:00Z",
+        "voltage": "34602"
+      },
+      {
+        "timestamp": "2026-09-23T08:00:00Z",
+        "voltage": "34927"
+      },
+      {
+        "timestamp": "2026-09-23T07:00:00Z",
+        "voltage": "34845"
+      },
+      {
+        "timestamp": "2026-09-23T06:00:00Z",
+        "voltage": "34628"
+      },
+      {
+        "timestamp": "2026-09-23T05:00:00Z",
+        "voltage": "34939"
+      },
+      {
+        "timestamp": "2026-09-23T04:00:00Z",
+        "voltage": "34823"
+      },
+      {
+        "timestamp": "2026-09-23T03:00:00Z",
+        "voltage": "34467"
+      },
+      {
+        "timestamp": "2026-09-23T02:00:00Z",
+        "voltage": "34292"
+      },
+      {
+        "timestamp": "2026-09-23T01:00:00Z",
+        "voltage": "34571"
+      },
+      {
+        "timestamp": "2026-09-23T00:00:00Z",
+        "voltage": "34108"
+      }
+    ]
+  },
+  {
+    "assetId": 4,
+    "name": "Kingsmouth Grid T1",
+    "region": "Southampton",
+    "health": "Fair",
+    "voltageReadings": [
+      {
+        "timestamp": "2026-09-29T23:00:00Z",
+        "voltage": "32535"
+      },
+      {
+        "timestamp": "2026-09-29T22:00:00Z",
+        "voltage": "30644"
+      },
+      {
+        "timestamp": "2026-09-29T21:00:00Z",
+        "voltage": "30757"
+      },
+      {
+        "timestamp": "2026-09-29T20:00:00Z",
+        "voltage": "31646"
+      },
+      {
+        "timestamp": "2026-09-29T19:00:00Z",
+        "voltage": "30351"
+      },
+      {
+        "timestamp": "2026-09-29T18:00:00Z",
+        "voltage": "30922"
+      },
+      {
+        "timestamp": "2026-09-29T17:00:00Z",
+        "voltage": "31439"
+      },
+      {
+        "timestamp": "2026-09-29T16:00:00Z",
+        "voltage": "32121"
+      },
+      {
+        "timestamp": "2026-09-29T15:00:00Z",
+        "voltage": "31926"
+      },
+      {
+        "timestamp": "2026-09-29T14:00:00Z",
+        "voltage": "31942"
+      },
+      {
+        "timestamp": "2026-09-29T13:00:00Z",
+        "voltage": "31642"
+      },
+      {
+        "timestamp": "2026-09-29T12:00:00Z",
+        "voltage": "31777"
+      },
+      {
+        "timestamp": "2026-09-29T11:00:00Z",
+        "voltage": "31700"
+      },
+      {
+        "timestamp": "2026-09-29T10:00:00Z",
+        "voltage": "32426"
+      },
+      {
+        "timestamp": "2026-09-29T09:00:00Z",
+        "voltage": "33000"
+      },
+      {
+        "timestamp": "2026-09-29T08:00:00Z",
+        "voltage": "32422"
+      },
+      {
+        "timestamp": "2026-09-29T07:00:00Z",
+        "voltage": "33694"
+      },
+      {
+        "timestamp": "2026-09-29T06:00:00Z",
+        "voltage": "33522"
+      },
+      {
+        "timestamp": "2026-09-29T05:00:00Z",
+        "voltage": "33208"
+      },
+      {
+        "timestamp": "2026-09-29T04:00:00Z",
+        "voltage": "32700"
+      },
+      {
+        "timestamp": "2026-09-29T03:00:00Z",
+        "voltage": "32978"
+      },
+      {
+        "timestamp": "2026-09-29T02:00:00Z",
+        "voltage": "32407"
+      },
+      {
+        "timestamp": "2026-09-29T01:00:00Z",
+        "voltage": "31959"
+      },
+      {
+        "timestamp": "2026-09-29T00:00:00Z",
+        "voltage": "31192"
+      },
+      {
+        "timestamp": "2026-09-28T23:00:00Z",
+        "voltage": "32198"
+      },
+      {
+        "timestamp": "2026-09-28T22:00:00Z",
+        "voltage": "31175"
+      },
+      {
+        "timestamp": "2026-09-28T21:00:00Z",
+        "voltage": "31135"
+      },
+      {
+        "timestamp": "2026-09-28T20:00:00Z",
+        "voltage": "31030"
+      },
+      {
+        "timestamp": "2026-09-28T19:00:00Z",
+        "voltage": "30621"
+      },
+      {
+        "timestamp": "2026-09-28T18:00:00Z",
+        "voltage": "31771"
+      },
+      {
+        "timestamp": "2026-09-28T17:00:00Z",
+        "voltage": "30092"
+      },
+      {
+        "timestamp": "2026-09-28T16:00:00Z",
+        "voltage": "31404"
+      },
+      {
+        "timestamp": "2026-09-28T15:00:00Z",
+        "voltage": "30512"
+      },
+      {
+        "timestamp": "2026-09-28T14:00:00Z",
+        "voltage": "32408"
+      },
+      {
+        "timestamp": "2026-09-28T13:00:00Z",
+        "voltage": "31346"
+      },
+      {
+        "timestamp": "2026-09-28T12:00:00Z",
+        "voltage": "31480"
+      },
+      {
+        "timestamp": "2026-09-28T11:00:00Z",
+        "voltage": "31354"
+      },
+      {
+        "timestamp": "2026-09-28T10:00:00Z",
+        "voltage": "31138"
+      },
+      {
+        "timestamp": "2026-09-28T09:00:00Z",
+        "voltage": "31211"
+      },
+      {
+        "timestamp": "2026-09-28T08:00:00Z",
+        "voltage": "33167"
+      },
+      {
+        "timestamp": "2026-09-28T07:00:00Z",
+        "voltage": "33479"
+      },
+      {
+        "timestamp": "2026-09-28T06:00:00Z",
+        "voltage": "33359"
+      },
+      {
+        "timestamp": "2026-09-28T05:00:00Z",
+        "voltage": "32266"
+      },
+      {
+        "timestamp": "2026-09-28T04:00:00Z",
+        "voltage": "32312"
+      },
+      {
+        "timestamp": "2026-09-28T03:00:00Z",
+        "voltage": "33367"
+      },
+      {
+        "timestamp": "2026-09-28T02:00:00Z",
+        "voltage": "31919"
+      },
+      {
+        "timestamp": "2026-09-28T01:00:00Z",
+        "voltage": "31155"
+      },
+      {
+        "timestamp": "2026-09-28T00:00:00Z",
+        "voltage": "32293"
+      },
+      {
+        "timestamp": "2026-09-27T23:00:00Z",
+        "voltage": "31412"
+      },
+      {
+        "timestamp": "2026-09-27T22:00:00Z",
+        "voltage": "32569"
+      },
+      {
+        "timestamp": "2026-09-27T21:00:00Z",
+        "voltage": "30782"
+      },
+      {
+        "timestamp": "2026-09-27T20:00:00Z",
+        "voltage": "31470"
+      },
+      {
+        "timestamp": "2026-09-27T19:00:00Z",
+        "voltage": "30288"
+      },
+      {
+        "timestamp": "2026-09-27T18:00:00Z",
+        "voltage": "30435"
+      },
+      {
+        "timestamp": "2026-09-27T17:00:00Z",
+        "voltage": "31166"
+      },
+      {
+        "timestamp": "2026-09-27T16:00:00Z",
+        "voltage": "30894"
+      },
+      {
+        "timestamp": "2026-09-27T15:00:00Z",
+        "voltage": "31147"
+      },
+      {
+        "timestamp": "2026-09-27T14:00:00Z",
+        "voltage": "30597"
+      },
+      {
+        "timestamp": "2026-09-27T13:00:00Z",
+        "voltage": "31404"
+      },
+      {
+        "timestamp": "2026-09-27T12:00:00Z",
+        "voltage": "31674"
+      },
+      {
+        "timestamp": "2026-09-27T11:00:00Z",
+        "voltage": "32386"
+      },
+      {
+        "timestamp": "2026-09-27T10:00:00Z",
+        "voltage": "31434"
+      },
+      {
+        "timestamp": "2026-09-27T09:00:00Z",
+        "voltage": "32106"
+      },
+      {
+        "timestamp": "2026-09-27T08:00:00Z",
+        "voltage": "32631"
+      },
+      {
+        "timestamp": "2026-09-27T07:00:00Z",
+        "voltage": "33212"
+      },
+      {
+        "timestamp": "2026-09-27T06:00:00Z",
+        "voltage": "32704"
+      },
+      {
+        "timestamp": "2026-09-27T05:00:00Z",
+        "voltage": "32881"
+      },
+      {
+        "timestamp": "2026-09-27T04:00:00Z",
+        "voltage": "31521"
+      },
+      {
+        "timestamp": "2026-09-27T03:00:00Z",
+        "voltage": "31671"
+      },
+      {
+        "timestamp": "2026-09-27T02:00:00Z",
+        "voltage": "33170"
+      },
+      {
+        "timestamp": "2026-09-27T01:00:00Z",
+        "voltage": "32159"
+      },
+      {
+        "timestamp": "2026-09-27T00:00:00Z",
+        "voltage": "31908"
+      },
+      {
+        "timestamp": "2026-09-26T23:00:00Z",
+        "voltage": "30731"
+      },
+      {
+        "timestamp": "2026-09-26T22:00:00Z",
+        "voltage": "31226"
+      },
+      {
+        "timestamp": "2026-09-26T21:00:00Z",
+        "voltage": "31578"
+      },
+      {
+        "timestamp": "2026-09-26T20:00:00Z",
+        "voltage": "32057"
+      },
+      {
+        "timestamp": "2026-09-26T19:00:00Z",
+        "voltage": "29895"
+      },
+      {
+        "timestamp": "2026-09-26T18:00:00Z",
+        "voltage": "31874"
+      },
+      {
+        "timestamp": "2026-09-26T17:00:00Z",
+        "voltage": "30231"
+      },
+      {
+        "timestamp": "2026-09-26T16:00:00Z",
+        "voltage": "31552"
+      },
+      {
+        "timestamp": "2026-09-26T15:00:00Z",
+        "voltage": "31554"
+      },
+      {
+        "timestamp": "2026-09-26T14:00:00Z",
+        "voltage": "30850"
+      },
+      {
+        "timestamp": "2026-09-26T13:00:00Z",
+        "voltage": "32969"
+      },
+      {
+        "timestamp": "2026-09-26T12:00:00Z",
+        "voltage": "32442"
+      },
+      {
+        "timestamp": "2026-09-26T11:00:00Z",
+        "voltage": "32935"
+      },
+      {
+        "timestamp": "2026-09-26T10:00:00Z",
+        "voltage": "31675"
+      },
+      {
+        "timestamp": "2026-09-26T09:00:00Z",
+        "voltage": "32715"
+      },
+      {
+        "timestamp": "2026-09-26T08:00:00Z",
+        "voltage": "31531"
+      },
+      {
+        "timestamp": "2026-09-26T07:00:00Z",
+        "voltage": "32977"
+      },
+      {
+        "timestamp": "2026-09-26T06:00:00Z",
+        "voltage": "32180"
+      },
+      {
+        "timestamp": "2026-09-26T05:00:00Z",
+        "voltage": "32932"
+      },
+      {
+        "timestamp": "2026-09-26T04:00:00Z",
+        "voltage": "33179"
+      },
+      {
+        "timestamp": "2026-09-26T03:00:00Z",
+        "voltage": "32383"
+      },
+      {
+        "timestamp": "2026-09-26T02:00:00Z",
+        "voltage": "31975"
+      },
+      {
+        "timestamp": "2026-09-26T01:00:00Z",
+        "voltage": "30619"
+      },
+      {
+        "timestamp": "2026-09-26T00:00:00Z",
+        "voltage": "32075"
+      },
+      {
+        "timestamp": "2026-09-25T23:00:00Z",
+        "voltage": "30891"
+      },
+      {
+        "timestamp": "2026-09-25T22:00:00Z",
+        "voltage": "31565"
+      },
+      {
+        "timestamp": "2026-09-25T21:00:00Z",
+        "voltage": "29966"
+      },
+      {
+        "timestamp": "2026-09-25T20:00:00Z",
+        "voltage": "31275"
+      },
+      {
+        "timestamp": "2026-09-25T19:00:00Z",
+        "voltage": "30220"
+      },
+      {
+        "timestamp": "2026-09-25T18:00:00Z",
+        "voltage": "31174"
+      },
+      {
+        "timestamp": "2026-09-25T17:00:00Z",
+        "voltage": "31408"
+      },
+      {
+        "timestamp": "2026-09-25T16:00:00Z",
+        "voltage": "30843"
+      },
+      {
+        "timestamp": "2026-09-25T15:00:00Z",
+        "voltage": "31227"
+      },
+      {
+        "timestamp": "2026-09-25T14:00:00Z",
+        "voltage": "31028"
+      },
+      {
+        "timestamp": "2026-09-25T13:00:00Z",
+        "voltage": "31815"
+      },
+      {
+        "timestamp": "2026-09-25T12:00:00Z",
+        "voltage": "31471"
+      },
+      {
+        "timestamp": "2026-09-25T11:00:00Z",
+        "voltage": "31805"
+      },
+      {
+        "timestamp": "2026-09-25T10:00:00Z",
+        "voltage": "33188"
+      },
+      {
+        "timestamp": "2026-09-25T09:00:00Z",
+        "voltage": "33171"
+      },
+      {
+        "timestamp": "2026-09-25T08:00:00Z",
+        "voltage": "32187"
+      },
+      {
+        "timestamp": "2026-09-25T07:00:00Z",
+        "voltage": "32242"
+      },
+      {
+        "timestamp": "2026-09-25T06:00:00Z",
+        "voltage": "32238"
+      },
+      {
+        "timestamp": "2026-09-25T05:00:00Z",
+        "voltage": "32661"
+      },
+      {
+        "timestamp": "2026-09-25T04:00:00Z",
+        "voltage": "32309"
+      },
+      {
+        "timestamp": "2026-09-25T03:00:00Z",
+        "voltage": "32122"
+      },
+      {
+        "timestamp": "2026-09-25T02:00:00Z",
+        "voltage": "32036"
+      },
+      {
+        "timestamp": "2026-09-25T01:00:00Z",
+        "voltage": "32128"
+      },
+      {
+        "timestamp": "2026-09-25T00:00:00Z",
+        "voltage": "32490"
+      },
+      {
+        "timestamp": "2026-09-24T23:00:00Z",
+        "voltage": "32554"
+      },
+      {
+        "timestamp": "2026-09-24T22:00:00Z",
+        "voltage": "31848"
+      },
+      {
+        "timestamp": "2026-09-24T21:00:00Z",
+        "voltage": "32131"
+      },
+      {
+        "timestamp": "2026-09-24T20:00:00Z",
+        "voltage": "31297"
+      },
+      {
+        "timestamp": "2026-09-24T19:00:00Z",
+        "voltage": "31129"
+      },
+      {
+        "timestamp": "2026-09-24T18:00:00Z",
+        "voltage": "30162"
+      },
+      {
+        "timestamp": "2026-09-24T17:00:00Z",
+        "voltage": "31956"
+      },
+      {
+        "timestamp": "2026-09-24T16:00:00Z",
+        "voltage": "31970"
+      },
+      {
+        "timestamp": "2026-09-24T15:00:00Z",
+        "voltage": "31653"
+      },
+      {
+        "timestamp": "2026-09-24T14:00:00Z",
+        "voltage": "32243"
+      },
+      {
+        "timestamp": "2026-09-24T13:00:00Z",
+        "voltage": "31625"
+      },
+      {
+        "timestamp": "2026-09-24T12:00:00Z",
+        "voltage": "32549"
+      },
+      {
+        "timestamp": "2026-09-24T11:00:00Z",
+        "voltage": "32629"
+      },
+      {
+        "timestamp": "2026-09-24T10:00:00Z",
+        "voltage": "33087"
+      },
+      {
+        "timestamp": "2026-09-24T09:00:00Z",
+        "voltage": "31366"
+      },
+      {
+        "timestamp": "2026-09-24T08:00:00Z",
+        "voltage": "32944"
+      },
+      {
+        "timestamp": "2026-09-24T07:00:00Z",
+        "voltage": "32620"
+      },
+      {
+        "timestamp": "2026-09-24T06:00:00Z",
+        "voltage": "33312"
+      },
+      {
+        "timestamp": "2026-09-24T05:00:00Z",
+        "voltage": "32255"
+      },
+      {
+        "timestamp": "2026-09-24T04:00:00Z",
+        "voltage": "33028"
+      },
+      {
+        "timestamp": "2026-09-24T03:00:00Z",
+        "voltage": "32952"
+      },
+      {
+        "timestamp": "2026-09-24T02:00:00Z",
+        "voltage": "32268"
+      },
+      {
+        "timestamp": "2026-09-24T01:00:00Z",
+        "voltage": "32511"
+      },
+      {
+        "timestamp": "2026-09-24T00:00:00Z",
+        "voltage": "31755"
+      },
+      {
+        "timestamp": "2026-09-23T23:00:00Z",
+        "voltage": "30780"
+      },
+      {
+        "timestamp": "2026-09-23T22:00:00Z",
+        "voltage": "31539"
+      },
+      {
+        "timestamp": "2026-09-23T21:00:00Z",
+        "voltage": "31413"
+      },
+      {
+        "timestamp": "2026-09-23T20:00:00Z",
+        "voltage": "31887"
+      },
+      {
+        "timestamp": "2026-09-23T19:00:00Z",
+        "voltage": "32485"
+      },
+      {
+        "timestamp": "2026-09-23T18:00:00Z",
+        "voltage": "31263"
+      },
+      {
+        "timestamp": "2026-09-23T17:00:00Z",
+        "voltage": "30340"
+      },
+      {
+        "timestamp": "2026-09-23T16:00:00Z",
+        "voltage": "30088"
+      },
+      {
+        "timestamp": "2026-09-23T15:00:00Z",
+        "voltage": "32540"
+      },
+      {
+        "timestamp": "2026-09-23T14:00:00Z",
+        "voltage": "32226"
+      },
+      {
+        "timestamp": "2026-09-23T13:00:00Z",
+        "voltage": "32049"
+      },
+      {
+        "timestamp": "2026-09-23T12:00:00Z",
+        "voltage": "32686"
+      },
+      {
+        "timestamp": "2026-09-23T11:00:00Z",
+        "voltage": "32011"
+      },
+      {
+        "timestamp": "2026-09-23T10:00:00Z",
+        "voltage": "32355"
+      },
+      {
+        "timestamp": "2026-09-23T09:00:00Z",
+        "voltage": "32628"
+      },
+      {
+        "timestamp": "2026-09-23T08:00:00Z",
+        "voltage": "32214"
+      },
+      {
+        "timestamp": "2026-09-23T07:00:00Z",
+        "voltage": "32985"
+      },
+      {
+        "timestamp": "2026-09-23T06:00:00Z",
+        "voltage": "32698"
+      },
+      {
+        "timestamp": "2026-09-23T05:00:00Z",
+        "voltage": "32553"
+      },
+      {
+        "timestamp": "2026-09-23T04:00:00Z",
+        "voltage": "32309"
+      },
+      {
+        "timestamp": "2026-09-23T03:00:00Z",
+        "voltage": "31861"
+      },
+      {
+        "timestamp": "2026-09-23T02:00:00Z",
+        "voltage": "33012"
+      },
+      {
+        "timestamp": "2026-09-23T01:00:00Z",
+        "voltage": "31250"
+      },
+      {
+        "timestamp": "2026-09-23T00:00:00Z",
+        "voltage": "31664"
+      }
+    ]
+  },
+  {
+    "assetId": 6,
+    "name": "Kingsbury Primary T3",
+    "region": "London",
+    "health": "Fair",
+    "voltageReadings": [
+      {
+        "timestamp": "2026-09-29T23:00:00Z",
+        "voltage": "30073"
+      },
+      {
+        "timestamp": "2026-09-29T22:00:00Z",
+        "voltage": "31131"
+      },
+      {
+        "timestamp": "2026-09-29T21:00:00Z",
+        "voltage": "31283"
+      },
+      {
+        "timestamp": "2026-09-29T20:00:00Z",
+        "voltage": "29819"
+      },
+      {
+        "timestamp": "2026-09-29T19:00:00Z",
+        "voltage": "31012"
+      },
+      {
+        "timestamp": "2026-09-29T18:00:00Z",
+        "voltage": "30827"
+      },
+      {
+        "timestamp": "2026-09-29T17:00:00Z",
+        "voltage": "29885"
+      },
+      {
+        "timestamp": "2026-09-29T16:00:00Z",
+        "voltage": "30771"
+      },
+      {
+        "timestamp": "2026-09-29T15:00:00Z",
+        "voltage": "31653"
+      },
+      {
+        "timestamp": "2026-09-29T14:00:00Z",
+        "voltage": "31217"
+      },
+      {
+        "timestamp": "2026-09-29T13:00:00Z",
+        "voltage": "31492"
+      },
+      {
+        "timestamp": "2026-09-29T12:00:00Z",
+        "voltage": "32091"
+      },
+      {
+        "timestamp": "2026-09-29T11:00:00Z",
+        "voltage": "31318"
+      },
+      {
+        "timestamp": "2026-09-29T10:00:00Z",
+        "voltage": "32568"
+      },
+      {
+        "timestamp": "2026-09-29T09:00:00Z",
+        "voltage": "32715"
+      },
+      {
+        "timestamp": "2026-09-29T08:00:00Z",
+        "voltage": "32574"
+      },
+      {
+        "timestamp": "2026-09-29T07:00:00Z",
+        "voltage": "32939"
+      },
+      {
+        "timestamp": "2026-09-29T06:00:00Z",
+        "voltage": "32490"
+      },
+      {
+        "timestamp": "2026-09-29T05:00:00Z",
+        "voltage": "33202"
+      },
+      {
+        "timestamp": "2026-09-29T04:00:00Z",
+        "voltage": "32448"
+      },
+      {
+        "timestamp": "2026-09-29T03:00:00Z",
+        "voltage": "33149"
+      },
+      {
+        "timestamp": "2026-09-29T02:00:00Z",
+        "voltage": "31970"
+      },
+      {
+        "timestamp": "2026-09-29T01:00:00Z",
+        "voltage": "31556"
+      },
+      {
+        "timestamp": "2026-09-29T00:00:00Z",
+        "voltage": "31111"
+      },
+      {
+        "timestamp": "2026-09-28T23:00:00Z",
+        "voltage": "31636"
+      },
+      {
+        "timestamp": "2026-09-28T22:00:00Z",
+        "voltage": "30896"
+      },
+      {
+        "timestamp": "2026-09-28T21:00:00Z",
+        "voltage": "30320"
+      },
+      {
+        "timestamp": "2026-09-28T20:00:00Z",
+        "voltage": "31624"
+      },
+      {
+        "timestamp": "2026-09-28T19:00:00Z",
+        "voltage": "29865"
+      },
+      {
+        "timestamp": "2026-09-28T18:00:00Z",
+        "voltage": "31374"
+      },
+      {
+        "timestamp": "2026-09-28T17:00:00Z",
+        "voltage": "30318"
+      },
+      {
+        "timestamp": "2026-09-28T16:00:00Z",
+        "voltage": "31146"
+      },
+      {
+        "timestamp": "2026-09-28T15:00:00Z",
+        "voltage": "31082"
+      },
+      {
+        "timestamp": "2026-09-28T14:00:00Z",
+        "voltage": "31282"
+      },
+      {
+        "timestamp": "2026-09-28T13:00:00Z",
+        "voltage": "31375"
+      },
+      {
+        "timestamp": "2026-09-28T12:00:00Z",
+        "voltage": "30962"
+      },
+      {
+        "timestamp": "2026-09-28T11:00:00Z",
+        "voltage": "31369"
+      },
+      {
+        "timestamp": "2026-09-28T10:00:00Z",
+        "voltage": "31611"
+      },
+      {
+        "timestamp": "2026-09-28T09:00:00Z",
+        "voltage": "31893"
+      },
+      {
+        "timestamp": "2026-09-28T08:00:00Z",
+        "voltage": "32124"
+      },
+      {
+        "timestamp": "2026-09-28T07:00:00Z",
+        "voltage": "33755"
+      },
+      {
+        "timestamp": "2026-09-28T06:00:00Z",
+        "voltage": "33203"
+      },
+      {
+        "timestamp": "2026-09-28T05:00:00Z",
+        "voltage": "32336"
+      },
+      {
+        "timestamp": "2026-09-28T04:00:00Z",
+        "voltage": "32074"
+      },
+      {
+        "timestamp": "2026-09-28T03:00:00Z",
+        "voltage": "32088"
+      },
+      {
+        "timestamp": "2026-09-28T02:00:00Z",
+        "voltage": "31917"
+      },
+      {
+        "timestamp": "2026-09-28T01:00:00Z",
+        "voltage": "32414"
+      },
+      {
+        "timestamp": "2026-09-28T00:00:00Z",
+        "voltage": "30985"
+      },
+      {
+        "timestamp": "2026-09-27T23:00:00Z",
+        "voltage": "32271"
+      },
+      {
+        "timestamp": "2026-09-27T22:00:00Z",
+        "voltage": "30216"
+      },
+      {
+        "timestamp": "2026-09-27T21:00:00Z",
+        "voltage": "31133"
+      },
+      {
+        "timestamp": "2026-09-27T20:00:00Z",
+        "voltage": "30182"
+      },
+      {
+        "timestamp": "2026-09-27T19:00:00Z",
+        "voltage": "31565"
+      },
+      {
+        "timestamp": "2026-09-27T18:00:00Z",
+        "voltage": "30665"
+      },
+      {
+        "timestamp": "2026-09-27T17:00:00Z",
+        "voltage": "31495"
+      },
+      {
+        "timestamp": "2026-09-27T16:00:00Z",
+        "voltage": "31005"
+      },
+      {
+        "timestamp": "2026-09-27T15:00:00Z",
+        "voltage": "31068"
+      },
+      {
+        "timestamp": "2026-09-27T14:00:00Z",
+        "voltage": "31095"
+      },
+      {
+        "timestamp": "2026-09-27T13:00:00Z",
+        "voltage": "31195"
+      },
+      {
+        "timestamp": "2026-09-27T12:00:00Z",
+        "voltage": "31634"
+      },
+      {
+        "timestamp": "2026-09-27T11:00:00Z",
+        "voltage": "31937"
+      },
+      {
+        "timestamp": "2026-09-27T10:00:00Z",
+        "voltage": "33295"
+      },
+      {
+        "timestamp": "2026-09-27T09:00:00Z",
+        "voltage": "30931"
+      },
+      {
+        "timestamp": "2026-09-27T08:00:00Z",
+        "voltage": "33148"
+      },
+      {
+        "timestamp": "2026-09-27T07:00:00Z",
+        "voltage": "32886"
+      },
+      {
+        "timestamp": "2026-09-27T06:00:00Z",
+        "voltage": "33124"
+      },
+      {
+        "timestamp": "2026-09-27T05:00:00Z",
+        "voltage": "32127"
+      },
+      {
+        "timestamp": "2026-09-27T04:00:00Z",
+        "voltage": "34213"
+      },
+      {
+        "timestamp": "2026-09-27T03:00:00Z",
+        "voltage": "31677"
+      },
+      {
+        "timestamp": "2026-09-27T02:00:00Z",
+        "voltage": "32763"
+      },
+      {
+        "timestamp": "2026-09-27T01:00:00Z",
+        "voltage": "31051"
+      },
+      {
+        "timestamp": "2026-09-27T00:00:00Z",
+        "voltage": "32288"
+      },
+      {
+        "timestamp": "2026-09-26T23:00:00Z",
+        "voltage": "31337"
+      },
+      {
+        "timestamp": "2026-09-26T22:00:00Z",
+        "voltage": "31249"
+      },
+      {
+        "timestamp": "2026-09-26T21:00:00Z",
+        "voltage": "30980"
+      },
+      {
+        "timestamp": "2026-09-26T20:00:00Z",
+        "voltage": "30534"
+      },
+      {
+        "timestamp": "2026-09-26T19:00:00Z",
+        "voltage": "29359"
+      },
+      {
+        "timestamp": "2026-09-26T18:00:00Z",
+        "voltage": "30749"
+      },
+      {
+        "timestamp": "2026-09-26T17:00:00Z",
+        "voltage": "30393"
+      },
+      {
+        "timestamp": "2026-09-26T16:00:00Z",
+        "voltage": "31018"
+      },
+      {
+        "timestamp": "2026-09-26T15:00:00Z",
+        "voltage": "29790"
+      },
+      {
+        "timestamp": "2026-09-26T14:00:00Z",
+        "voltage": "31412"
+      },
+      {
+        "timestamp": "2026-09-26T13:00:00Z",
+        "voltage": "30411"
+      },
+      {
+        "timestamp": "2026-09-26T12:00:00Z",
+        "voltage": "30613"
+      },
+      {
+        "timestamp": "2026-09-26T11:00:00Z",
+        "voltage": "32475"
+      },
+      {
+        "timestamp": "2026-09-26T10:00:00Z",
+        "voltage": "32389"
+      },
+      {
+        "timestamp": "2026-09-26T09:00:00Z",
+        "voltage": "32918"
+      },
+      {
+        "timestamp": "2026-09-26T08:00:00Z",
+        "voltage": "31885"
+      },
+      {
+        "timestamp": "2026-09-26T07:00:00Z",
+        "voltage": "32864"
+      },
+      {
+        "timestamp": "2026-09-26T06:00:00Z",
+        "voltage": "32264"
+      },
+      {
+        "timestamp": "2026-09-26T05:00:00Z",
+        "voltage": "31477"
+      },
+      {
+        "timestamp": "2026-09-26T04:00:00Z",
+        "voltage": "31946"
+      },
+      {
+        "timestamp": "2026-09-26T03:00:00Z",
+        "voltage": "32705"
+      },
+      {
+        "timestamp": "2026-09-26T02:00:00Z",
+        "voltage": "31561"
+      },
+      {
+        "timestamp": "2026-09-26T01:00:00Z",
+        "voltage": "32531"
+      },
+      {
+        "timestamp": "2026-09-26T00:00:00Z",
+        "voltage": "32280"
+      },
+      {
+        "timestamp": "2026-09-25T23:00:00Z",
+        "voltage": "31239"
+      },
+      {
+        "timestamp": "2026-09-25T22:00:00Z",
+        "voltage": "31433"
+      },
+      {
+        "timestamp": "2026-09-25T21:00:00Z",
+        "voltage": "31356"
+      },
+      {
+        "timestamp": "2026-09-25T20:00:00Z",
+        "voltage": "31018"
+      },
+      {
+        "timestamp": "2026-09-25T19:00:00Z",
+        "voltage": "30529"
+      },
+      {
+        "timestamp": "2026-09-25T18:00:00Z",
+        "voltage": "30982"
+      },
+      {
+        "timestamp": "2026-09-25T17:00:00Z",
+        "voltage": "30613"
+      },
+      {
+        "timestamp": "2026-09-25T16:00:00Z",
+        "voltage": "31436"
+      },
+      {
+        "timestamp": "2026-09-25T15:00:00Z",
+        "voltage": "31028"
+      },
+      {
+        "timestamp": "2026-09-25T14:00:00Z",
+        "voltage": "31262"
+      },
+      {
+        "timestamp": "2026-09-25T13:00:00Z",
+        "voltage": "31513"
+      },
+      {
+        "timestamp": "2026-09-25T12:00:00Z",
+        "voltage": "31877"
+      },
+      {
+        "timestamp": "2026-09-25T11:00:00Z",
+        "voltage": "31491"
+      },
+      {
+        "timestamp": "2026-09-25T10:00:00Z",
+        "voltage": "30636"
+      },
+      {
+        "timestamp": "2026-09-25T09:00:00Z",
+        "voltage": "32075"
+      },
+      {
+        "timestamp": "2026-09-25T08:00:00Z",
+        "voltage": "32908"
+      },
+      {
+        "timestamp": "2026-09-25T07:00:00Z",
+        "voltage": "32806"
+      },
+      {
+        "timestamp": "2026-09-25T06:00:00Z",
+        "voltage": "32943"
+      },
+      {
+        "timestamp": "2026-09-25T05:00:00Z",
+        "voltage": "32788"
+      },
+      {
+        "timestamp": "2026-09-25T04:00:00Z",
+        "voltage": "31992"
+      },
+      {
+        "timestamp": "2026-09-25T03:00:00Z",
+        "voltage": "31923"
+      },
+      {
+        "timestamp": "2026-09-25T02:00:00Z",
+        "voltage": "33097"
+      },
+      {
+        "timestamp": "2026-09-25T01:00:00Z",
+        "voltage": "31815"
+      },
+      {
+        "timestamp": "2026-09-25T00:00:00Z",
+        "voltage": "32588"
+      },
+      {
+        "timestamp": "2026-09-24T23:00:00Z",
+        "voltage": "30768"
+      },
+      {
+        "timestamp": "2026-09-24T22:00:00Z",
+        "voltage": "31329"
+      },
+      {
+        "timestamp": "2026-09-24T21:00:00Z",
+        "voltage": "30502"
+      },
+      {
+        "timestamp": "2026-09-24T20:00:00Z",
+        "voltage": "30665"
+      },
+      {
+        "timestamp": "2026-09-24T19:00:00Z",
+        "voltage": "30427"
+      },
+      {
+        "timestamp": "2026-09-24T18:00:00Z",
+        "voltage": "29631"
+      },
+      {
+        "timestamp": "2026-09-24T17:00:00Z",
+        "voltage": "30822"
+      },
+      {
+        "timestamp": "2026-09-24T16:00:00Z",
+        "voltage": "31475"
+      },
+      {
+        "timestamp": "2026-09-24T15:00:00Z",
+        "voltage": "31159"
+      },
+      {
+        "timestamp": "2026-09-24T14:00:00Z",
+        "voltage": "30687"
+      },
+      {
+        "timestamp": "2026-09-24T13:00:00Z",
+        "voltage": "31320"
+      },
+      {
+        "timestamp": "2026-09-24T12:00:00Z",
+        "voltage": "30911"
+      },
+      {
+        "timestamp": "2026-09-24T11:00:00Z",
+        "voltage": "32138"
+      },
+      {
+        "timestamp": "2026-09-24T10:00:00Z",
+        "voltage": "31860"
+      },
+      {
+        "timestamp": "2026-09-24T09:00:00Z",
+        "voltage": "32200"
+      },
+      {
+        "timestamp": "2026-09-24T08:00:00Z",
+        "voltage": "32804"
+      },
+      {
+        "timestamp": "2026-09-24T07:00:00Z",
+        "voltage": "32223"
+      },
+      {
+        "timestamp": "2026-09-24T06:00:00Z",
+        "voltage": "32291"
+      },
+      {
+        "timestamp": "2026-09-24T05:00:00Z",
+        "voltage": "33046"
+      },
+      {
+        "timestamp": "2026-09-24T04:00:00Z",
+        "voltage": "31927"
+      },
+      {
+        "timestamp": "2026-09-24T03:00:00Z",
+        "voltage": "32403"
+      },
+      {
+        "timestamp": "2026-09-24T02:00:00Z",
+        "voltage": "32653"
+      },
+      {
+        "timestamp": "2026-09-24T01:00:00Z",
+        "voltage": "31110"
+      },
+      {
+        "timestamp": "2026-09-24T00:00:00Z",
+        "voltage": "31397"
+      },
+      {
+        "timestamp": "2026-09-23T23:00:00Z",
+        "voltage": "30356"
+      },
+      {
+        "timestamp": "2026-09-23T22:00:00Z",
+        "voltage": "30082"
+      },
+      {
+        "timestamp": "2026-09-23T21:00:00Z",
+        "voltage": "30933"
+      },
+      {
+        "timestamp": "2026-09-23T20:00:00Z",
+        "voltage": "31196"
+      },
+      {
+        "timestamp": "2026-09-23T19:00:00Z",
+        "voltage": "30946"
+      },
+      {
+        "timestamp": "2026-09-23T18:00:00Z",
+        "voltage": "30743"
+      },
+      {
+        "timestamp": "2026-09-23T17:00:00Z",
+        "voltage": "30906"
+      },
+      {
+        "timestamp": "2026-09-23T16:00:00Z",
+        "voltage": "31189"
+      },
+      {
+        "timestamp": "2026-09-23T15:00:00Z",
+        "voltage": "30382"
+      },
+      {
+        "timestamp": "2026-09-23T14:00:00Z",
+        "voltage": "30314"
+      },
+      {
+        "timestamp": "2026-09-23T13:00:00Z",
+        "voltage": "32013"
+      },
+      {
+        "timestamp": "2026-09-23T12:00:00Z",
+        "voltage": "32477"
+      },
+      {
+        "timestamp": "2026-09-23T11:00:00Z",
+        "voltage": "32474"
+      },
+      {
+        "timestamp": "2026-09-23T10:00:00Z",
+        "voltage": "31464"
+      },
+      {
+        "timestamp": "2026-09-23T09:00:00Z",
+        "voltage": "31316"
+      },
+      {
+        "timestamp": "2026-09-23T08:00:00Z",
+        "voltage": "32374"
+      },
+      {
+        "timestamp": "2026-09-23T07:00:00Z",
+        "voltage": "32752"
+      },
+      {
+        "timestamp": "2026-09-23T06:00:00Z",
+        "voltage": "32893"
+      },
+      {
+        "timestamp": "2026-09-23T05:00:00Z",
+        "voltage": "34023"
+      },
+      {
+        "timestamp": "2026-09-23T04:00:00Z",
+        "voltage": "32372"
+      },
+      {
+        "timestamp": "2026-09-23T03:00:00Z",
+        "voltage": "31766"
+      },
+      {
+        "timestamp": "2026-09-23T02:00:00Z",
+        "voltage": "33276"
+      },
+      {
+        "timestamp": "2026-09-23T01:00:00Z",
+        "voltage": "31904"
+      },
+      {
+        "timestamp": "2026-09-23T00:00:00Z",
+        "voltage": "32000"
+      }
+    ]
+  }
+]
