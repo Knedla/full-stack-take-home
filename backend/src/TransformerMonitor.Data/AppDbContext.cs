@@ -1,0 +1,72 @@
+using Microsoft.EntityFrameworkCore;
+using TransformerMonitor.Data.Entities;
+
+namespace TransformerMonitor.Data;
+
+public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+{
+    public DbSet<Transformer> Transformers => Set<Transformer>();
+    public DbSet<VoltageDay> VoltageDays => Set<VoltageDay>();
+    public DbSet<ImportFile> ImportFiles => Set<ImportFile>();
+    public DbSet<ImportIssue> ImportIssues => Set<ImportIssue>();
+
+    // Naming is part of the model, so it is set here and not in every process that uses the context.
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) =>
+        optionsBuilder.UseSnakeCaseNamingConvention();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.HasPostgresExtension("pg_trgm");
+
+        modelBuilder.Entity<Transformer>(b =>
+        {
+            b.ToTable(t => t.HasCheckConstraint("ck_transformers_health", EnumCheck<Health>("health")));
+
+            // Id is the assetId from the file, not generated.
+            b.Property(x => x.Id).ValueGeneratedNever();
+
+            // Sorting and filtering in the table; id keeps the order of pages stable.
+            b.HasIndex(x => new { x.Name, x.Id });
+            b.HasIndex(x => new { x.Region, x.Id });
+            b.HasIndex(x => new { x.Health, x.Id });
+
+            // Search by any part of the name (ILIKE '%...%').
+            b.HasIndex(x => x.Name)
+                .HasDatabaseName("ix_transformers_name_trgm")
+                .HasMethod("gin")
+                .HasOperators("gin_trgm_ops");
+        });
+
+        modelBuilder.Entity<VoltageDay>(b =>
+        {
+            // Partitioned table, created with SQL in the AddVoltageDays migration.
+            b.ToTable(VoltageDay.TableName, t => t.ExcludeFromMigrations());
+            b.HasKey(x => new { x.TransformerId, x.Day });
+
+            // Computed by the database, so EF never writes them.
+            b.Property(x => x.VoltageSum).ValueGeneratedOnAddOrUpdate();
+            b.Property(x => x.VoltageMin).ValueGeneratedOnAddOrUpdate();
+            b.Property(x => x.VoltageMax).ValueGeneratedOnAddOrUpdate();
+            b.Property(x => x.ReadingCount).ValueGeneratedOnAddOrUpdate();
+        });
+
+        modelBuilder.Entity<ImportFile>(b =>
+        {
+            b.HasIndex(x => x.Sha256).IsUnique();
+        });
+
+        modelBuilder.Entity<ImportIssue>(b =>
+        {
+            b.ToTable(t => t.HasCheckConstraint("ck_import_issues_reason", EnumCheck<ImportIssueReason>("reason")));
+            b.HasOne<ImportFile>().WithMany().HasForeignKey(x => x.ImportFileId);
+
+            // One row per file, item and reason. It starts with the foreign key, so it also
+            // serves as its index and reads the issues of one file in order.
+            b.HasIndex(x => new { x.ImportFileId, x.ItemNo, x.Reason }).IsUnique();
+        });
+    }
+
+    // "column IN (...)" with every value of the enum, so the check follows the enum.
+    private static string EnumCheck<TEnum>(string column) where TEnum : struct, Enum =>
+        $"{column} IN ({string.Join(", ", Enum.GetValues<TEnum>().Select(v => Convert.ToInt64(v)))})";
+}
