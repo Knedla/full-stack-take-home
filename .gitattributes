@@ -1,0 +1,3 @@
+# Text files are stored and checked out with LF on every system,
+# so the files that docker copies into Linux images work as they are.
+* text=auto eol=lf
