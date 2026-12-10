@@ -1,17 +1,18 @@
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
-using Npgsql;
 using TransformerMonitor.Data.Entities;
 
 namespace TransformerMonitor.Data.Partitions;
 
-// Creates and closes the monthly partitions of voltage_days. Used by the Migrator and the Importer.
+// Creates and closes the monthly partitions of voltage_days for PartitionMaintenance, and tells the
+// Api's health check which months are missing.
 // A closed month has two INCLUDE indexes, so the day and hour charts read it with index-only scans.
 public class VoltagePartitions(AppDbContext db, PartitionOptions options, TimeProvider time)
 {
-    // Keeps the Migrator and the Importer from creating the same month at once. A constant, not
+    // Keep two maintenance runs from creating, or from closing, the same month at once. Constants, not
     // configuration: processes with different keys would no longer keep each other out.
     private const long CreateLockKey = 7001;
+    private const long CloseLockKey = 7002;
 
     // These names are already in the database, so they are not configuration either:
     // with other names this class would no longer find the existing partitions and indexes.
@@ -28,52 +29,50 @@ public class VoltagePartitions(AppDbContext db, PartitionOptions options, TimePr
     // and returns them.
     public async Task<IReadOnlyList<DateOnly>> CreateMissingAsync(CancellationToken ct = default)
     {
-        var last = FirstDay(Today()).AddMonths(options.MonthsAhead);
         var partitions = await PartitionStatesAsync(ct);
         var created = new List<DateOnly>();
 
-        for (var month = FirstDay(options.OldestMonth); month <= last; month = month.AddMonths(1))
+        foreach (var month in Months(options.OldestMonth, CurrentMonth().AddMonths(options.MonthsAhead)))
         {
-            if (partitions.ContainsKey(PartitionName(month)))
-                continue;
-
-            await CreateAsync(month, ct);
-            created.Add(month);
+            if (!partitions.ContainsKey(PartitionName(month)) && await CreateAsync(month, ct))
+                created.Add(month);
         }
         return created;
     }
 
+    // Months without a partition, from the current month to the last one a daily run must have created
+    // even just before the month changed: the current month + MonthsAhead - 1.
+    public async Task<IReadOnlyList<DateOnly>> MissingMonthsAsync(CancellationToken ct = default)
+    {
+        var partitions = await PartitionStatesAsync(ct);
+        var current = CurrentMonth();
+        return Months(current, current.AddMonths(options.MonthsAhead - 1))
+            .Where(month => !partitions.ContainsKey(PartitionName(month)))
+            .ToList();
+    }
+
     // Closes every month that ended more than CloseAfterDays ago, has data and is not closed yet,
-    // and returns them. Closed months in writtenMonths only get the VACUUM, for their late readings.
-    public async Task<IReadOnlyList<DateOnly>> CloseMonthsAsync(
-        IEnumerable<DateOnly> writtenMonths, CancellationToken ct = default)
+    // and returns them.
+    public async Task<IReadOnlyList<DateOnly>> CloseMonthsAsync(CancellationToken ct = default)
     {
         var last = FirstDay(Today().AddDays(-options.CloseAfterDays)).AddMonths(-1);
-        var written = writtenMonths.Select(FirstDay).ToHashSet();
         var partitions = await PartitionStatesAsync(ct);
         var closed = new List<DateOnly>();
-        var vacuumed = false;
 
-        for (var month = FirstDay(options.OldestMonth); month <= last; month = month.AddMonths(1))
+        foreach (var month in Months(options.OldestMonth, last))
         {
-            if (!partitions.TryGetValue(PartitionName(month), out var state) || !state.HasData)
-                continue;
-            if (state.Closed && !written.Contains(month))
+            var name = PartitionName(month);
+            if (!partitions.TryGetValue(name, out var state) || state.Closed || !state.HasData)
                 continue;
 
-            if (!state.Closed)
-            {
-                await CreateIndexesAsync(month, ct);
-                closed.Add(month);
-            }
-
+            await CreateIndexesAsync(month, ct);
             // Marks the pages all-visible, so index-only scans do not read the table.
-            await ExecuteAsync($"VACUUM (ANALYZE) {PartitionName(month)}", ct);
-            vacuumed = true;
+            await ExecuteAsync($"VACUUM (ANALYZE, INDEX_CLEANUP ON) {name}", ct);
+            closed.Add(month);
         }
 
         // Autovacuum analyzes only the partitions, never the partitioned table itself.
-        if (vacuumed)
+        if (closed.Count > 0)
             await ExecuteAsync($"ANALYZE {VoltageDay.TableName}", ct);
 
         return closed;
@@ -81,41 +80,49 @@ public class VoltagePartitions(AppDbContext db, PartitionOptions options, TimePr
 
     private DateOnly Today() => DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime);
 
+    private DateOnly CurrentMonth() => FirstDay(Today());
+
     private static DateOnly FirstDay(DateOnly day) => new(day.Year, day.Month, 1);
 
-    // Creating a partition locks all of voltage_days, even against reads. So it waits for the lock
-    // only for LockTimeout instead of holding up the queries queued behind it, and tries again.
-    private async Task CreateAsync(DateOnly month, CancellationToken ct)
+    private static IEnumerable<DateOnly> Months(DateOnly first, DateOnly last)
     {
-        for (var attempt = 1; ; attempt++)
-        {
-            try
-            {
-                await using var tx = await db.Database.BeginTransactionAsync(ct);
-                await ExecuteAsync($"SET LOCAL lock_timeout = '{(int)options.LockTimeout.TotalMilliseconds}ms'", ct);
-                await ExecuteAsync($"SELECT pg_advisory_xact_lock({CreateLockKey})", ct);
-                await ExecuteAsync($"""
-                    CREATE TABLE IF NOT EXISTS {PartitionName(month)} PARTITION OF {VoltageDay.TableName}
-                        FOR VALUES FROM ('{month:yyyy-MM-dd}') TO ('{month.AddMonths(1):yyyy-MM-dd}')
-                        WITH (fillfactor = {options.TableFillFactor})
-                    """, ct);
-                await tx.CommitAsync(ct);
-                return;
-            }
-            catch (PostgresException e) when (e.SqlState == PostgresErrorCodes.LockNotAvailable
-                                              && attempt < options.LockAttempts)
-            {
-                await Task.Delay(options.LockRetryDelay, time, ct);
-            }
-        }
+        for (var month = FirstDay(first); month <= last; month = month.AddMonths(1))
+            yield return month;
     }
 
-    // A plain CREATE INDEX blocks only writes into this month, and only the Importer writes, before
-    // it closes the month. Unlike CONCURRENTLY it runs in a transaction, so it never leaves an invalid index.
+    // Creates the month as a table of its own, then attaches it. ATTACH locks voltage_days only against
+    // other DDL, so reads and writes go on; PARTITION OF would lock it even against reads. Both lock
+    // transformers against writes until commit, because of the foreign key.
+    // Returns false when another run attached the month first.
+    private async Task<bool> CreateAsync(DateOnly month, CancellationToken ct)
+    {
+        var name = PartitionName(month);
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        await LockAsync(CreateLockKey, ct);
+
+        // Again under the lock: another run may have attached the month in the meantime.
+        if ((await PartitionStatesAsync(ct)).ContainsKey(name))
+            return false;
+
+        await ExecuteAsync($"""
+            CREATE TABLE {name} (LIKE {VoltageDay.TableName} INCLUDING ALL)
+                WITH (fillfactor = {options.TableFillFactor})
+            """, ct);
+        await ExecuteAsync($"""
+            ALTER TABLE {VoltageDay.TableName} ATTACH PARTITION {name}
+                FOR VALUES FROM ('{month:yyyy-MM-dd}') TO ('{month.AddMonths(1):yyyy-MM-dd}')
+            """, ct);
+        await tx.CommitAsync(ct);
+        return true;
+    }
+
+    // A plain CREATE INDEX blocks only writes into this month, and after CloseAfterDays only late
+    // readings come. Unlike CONCURRENTLY it runs in a transaction, so it never leaves an invalid index.
     private async Task CreateIndexesAsync(DateOnly month, CancellationToken ct)
     {
         var name = PartitionName(month);
         await using var tx = await db.Database.BeginTransactionAsync(ct);
+        await LockAsync(CloseLockKey, ct);
         await ExecuteAsync($"""
             CREATE INDEX IF NOT EXISTS {DayValuesIndexName(name)} ON {name} (transformer_id, day)
                 INCLUDE (voltage_sum, voltage_min, voltage_max, reading_count)
@@ -126,6 +133,15 @@ public class VoltagePartitions(AppDbContext db, PartitionOptions options, TimePr
                 INCLUDE (voltages) WITH (fillfactor = {options.IndexFillFactor})
             """, ct);
         await tx.CommitAsync(ct);
+    }
+
+    // Takes the advisory lock without a limit: only another maintenance run holds it, for seconds.
+    // Then limits how long the rest of this transaction waits for the locks of tables the Importer
+    // writes to. The end of the transaction releases both.
+    private async Task LockAsync(long key, CancellationToken ct)
+    {
+        await ExecuteAsync($"SELECT pg_advisory_xact_lock({key})", ct);
+        await ExecuteAsync($"SET LOCAL lock_timeout = '{(int)options.LockTimeout.TotalMilliseconds}ms'", ct);
     }
 
     // Every partition of voltage_days by name: whether it has data and whether it is closed.

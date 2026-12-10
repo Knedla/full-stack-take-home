@@ -11,7 +11,8 @@ public class PartitionOptions
     // The sample data starts here; production sets the start of its own history.
     public DateOnly OldestMonth { get; set; } = new(2026, 8, 1);
 
-    // Months created ahead of the current one.
+    // Months created ahead of the current one. The health check expects one fewer: a new month
+    // begins before the daily run creates the month after it.
     [Range(1, 24)]
     public int MonthsAhead { get; set; } = 3;
 
@@ -28,16 +29,10 @@ public class PartitionOptions
     [Range(10, 100)]
     public int IndexFillFactor { get; set; } = 100;
 
-    // Creating a month locks all of voltage_days, even against reads, so it waits for the lock
-    // only this long and then tries again. Not zero: PostgreSQL reads zero as no limit.
-    [Range(typeof(TimeSpan), "00:00:00.1", "00:01:00", ParseLimitsInInvariantCulture = true)]
+    // How long attaching a month waits for open writes into transformers (the foreign key), and indexing
+    // an ended month for open writes into that month, before it gives up. Later writes queue behind it,
+    // so the wait is short: the next run tries again, MonthsAhead months before the month is needed.
+    // Not zero: PostgreSQL reads zero as no limit.
+    [Range(typeof(TimeSpan), "00:00:00.1", "00:00:02", ParseLimitsInInvariantCulture = true)]
     public TimeSpan LockTimeout { get; set; } = TimeSpan.FromSeconds(1);
-
-    // Tries in all, the first one included.
-    [Range(1, 10)]
-    public int LockAttempts { get; set; } = 3;
-
-    // Pause between two tries.
-    [Range(typeof(TimeSpan), "00:00:00", "00:01:00", ParseLimitsInInvariantCulture = true)]
-    public TimeSpan LockRetryDelay { get; set; } = TimeSpan.FromSeconds(1);
 }

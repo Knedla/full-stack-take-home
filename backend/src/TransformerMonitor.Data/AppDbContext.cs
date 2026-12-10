@@ -5,6 +5,10 @@ namespace TransformerMonitor.Data;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
+    // ConnectionStrings:Default, or ConnectionStrings__Default in the environment. A constant:
+    // docker compose, the apps and the design-time factory must all use the same name.
+    public const string ConnectionStringName = "Default";
+
     public DbSet<Transformer> Transformers => Set<Transformer>();
     public DbSet<VoltageDay> VoltageDays => Set<VoltageDay>();
     public DbSet<ImportFile> ImportFiles => Set<ImportFile>();
