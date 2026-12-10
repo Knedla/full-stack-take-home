@@ -15,9 +15,11 @@ namespace TransformerMonitor.Data.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             // A generated column cannot hold a subquery, so the day values use these functions.
+            // sum(real) would add in real (float4) and round the day sum when the readings have decimals,
+            // so real_array_sum adds in double precision, as avg(real) does.
             migrationBuilder.Sql("""
                 CREATE FUNCTION real_array_sum(real[]) RETURNS double precision
-                    LANGUAGE sql IMMUTABLE PARALLEL SAFE AS 'SELECT sum(v) FROM unnest($1) AS v';
+                    LANGUAGE sql IMMUTABLE PARALLEL SAFE AS 'SELECT sum(v::double precision) FROM unnest($1) AS v';
                 CREATE FUNCTION real_array_min(real[]) RETURNS real
                     LANGUAGE sql IMMUTABLE PARALLEL SAFE AS 'SELECT min(v) FROM unnest($1) AS v';
                 CREATE FUNCTION real_array_max(real[]) RETURNS real
