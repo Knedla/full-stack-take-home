@@ -1,3 +1,7 @@
+# The connection string of every .NET service, set once.
+x-database: &database
+  ConnectionStrings__Default: Host=db;Port=5432;Database=transformers;Username=postgres;Password=postgres
+
 services:
   db:
     image: postgres:18
@@ -14,6 +18,27 @@ services:
       interval: 2s
       timeout: 5s
       retries: 30
+
+  # Applies the migrations once the database accepts connections, then exits.
+  migrator:
+    build:
+      context: ./backend
+      dockerfile: src/TransformerMonitor.Migrator/Dockerfile
+    environment: *database
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Creates the monthly partitions ahead once the migrations are applied, then exits.
+  partition-maintenance:
+    build:
+      context: ./backend
+      dockerfile: src/TransformerMonitor.PartitionMaintenance/Dockerfile
+    command: ["create"]
+    environment: *database
+    depends_on:
+      migrator:
+        condition: service_completed_successfully
 
 volumes:
   db-data:

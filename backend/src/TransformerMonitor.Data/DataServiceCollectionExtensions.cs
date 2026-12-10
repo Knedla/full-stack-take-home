@@ -9,8 +9,8 @@ namespace TransformerMonitor.Data;
 
 public static class DataServiceCollectionExtensions
 {
-    // The database context, the partition options and VoltagePartitions, the same way in every app.
-    public static IServiceCollection AddTransformerMonitorData(
+    // The database context, the same way in every app.
+    public static IServiceCollection AddAppDbContext(
         this IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString(AppDbContext.ConnectionStringName)
@@ -18,7 +18,13 @@ public static class DataServiceCollectionExtensions
                 $"Connection string '{AppDbContext.ConnectionStringName}' is not set " +
                 $"(ConnectionStrings__{AppDbContext.ConnectionStringName}).");
         services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
+        return services;
+    }
 
+    // The partition options and VoltagePartitions. VoltagePartitions needs AddAppDbContext.
+    public static IServiceCollection AddVoltagePartitions(
+        this IServiceCollection services, IConfiguration configuration)
+    {
         // Invalid options stop the app when it starts, not at first use.
         services.AddOptions<PartitionOptions>()
             .Bind(configuration.GetSection(PartitionOptions.SectionName))

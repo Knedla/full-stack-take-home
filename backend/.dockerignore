@@ -1,0 +1,5 @@
+# Build output and IDE files from the host. The host's obj/ would mix its restore results into the image build.
+**/bin
+**/obj
+**/.vs
+**/*.user

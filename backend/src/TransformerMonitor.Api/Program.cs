@@ -2,7 +2,8 @@ using TransformerMonitor.Api.Health;
 using TransformerMonitor.Data;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddTransformerMonitorData(builder.Configuration);
+builder.Services.AddAppDbContext(builder.Configuration);
+builder.Services.AddVoltagePartitions(builder.Configuration);
 builder.Services.AddHealthChecks().AddCheck<PartitionsHealthCheck>("partitions");
 
 var app = builder.Build();

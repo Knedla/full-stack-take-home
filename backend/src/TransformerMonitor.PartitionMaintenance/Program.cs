@@ -39,7 +39,8 @@ try
         ContentRootPath = AppContext.BaseDirectory,
     });
     builder.Services.Configure<ConsoleLifetimeOptions>(options => options.SuppressStatusMessages = true);
-    builder.Services.AddTransformerMonitorData(builder.Configuration);
+    builder.Services.AddAppDbContext(builder.Configuration);
+    builder.Services.AddVoltagePartitions(builder.Configuration);
     using var host = builder.Build();
 
     var logger = host.Services.GetRequiredService<ILogger<Program>>();
