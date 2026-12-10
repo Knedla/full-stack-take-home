@@ -65,9 +65,11 @@ public class VoltagePartitions(AppDbContext db, PartitionOptions options, TimePr
             if (!partitions.TryGetValue(name, out var state) || state.Closed || !state.HasData)
                 continue;
 
-            await CreateIndexesAsync(month, ct);
-            // Marks the pages all-visible, so index-only scans do not read the table.
+            // Marks the pages all-visible, so index-only scans do not read the table. Before the indexes:
+            // the voltages index marks the month as closed, so a run stopped earlier leaves it open and
+            // the next run closes it again.
             await ExecuteAsync($"VACUUM (ANALYZE, INDEX_CLEANUP ON) {name}", ct);
+            await CreateIndexesAsync(month, ct);
             closed.Add(month);
         }
 
