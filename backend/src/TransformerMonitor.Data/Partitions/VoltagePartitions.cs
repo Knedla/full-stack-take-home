@@ -11,8 +11,9 @@ public class VoltagePartitions(AppDbContext db, PartitionOptions options, TimePr
 {
     // Keep two maintenance runs from creating, or from closing, the same month at once. Constants, not
     // configuration: processes with different keys would no longer keep each other out.
+    // CloseLockKey is internal: a test holds it to line two closes up behind it.
     private const long CreateLockKey = 7001;
-    private const long CloseLockKey = 7002;
+    internal const long CloseLockKey = 7002;
 
     // These names are already in the database, so they are not configuration either:
     // with other names this class would no longer find the existing partitions and indexes.
