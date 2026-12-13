@@ -67,5 +67,18 @@ services:
       importer:
         condition: service_completed_successfully
 
+  # Serves the API on http://localhost:8080 (description at /openapi/v1.json) once the import is done and the
+  # months are closed.
+  api:
+    build:
+      context: ./backend
+      dockerfile: src/TransformerMonitor.Api/Dockerfile
+    environment: *database
+    ports:
+      - "8080:8080"
+    depends_on:
+      partition-close:
+        condition: service_completed_successfully
+
 volumes:
   db-data:
