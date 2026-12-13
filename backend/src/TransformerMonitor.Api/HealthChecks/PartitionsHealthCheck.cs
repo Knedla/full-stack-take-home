@@ -2,7 +2,7 @@ using System.Globalization;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using TransformerMonitor.Data.Partitions;
 
-namespace TransformerMonitor.Api.Health;
+namespace TransformerMonitor.Api.HealthChecks;
 
 // Reports months that should already have a partition, before an import fails on them.
 // Degraded, not Unhealthy: the API still serves the data that is there, and a 503 would take it out of

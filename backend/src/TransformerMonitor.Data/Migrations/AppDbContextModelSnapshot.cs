@@ -17,6 +17,7 @@ namespace TransformerMonitor.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
+                .HasAnnotation("Npgsql:CollationDefinition:case_insensitive", "und-u-ks-level2,und-u-ks-level2,icu,False")
                 .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
@@ -249,11 +250,13 @@ namespace TransformerMonitor.Data.Migrations
 
                     b.Property<string>("Name")
                         .HasColumnType("text")
-                        .HasColumnName("name");
+                        .HasColumnName("name")
+                        .UseCollation("case_insensitive");
 
                     b.Property<string>("Region")
                         .HasColumnType("text")
-                        .HasColumnName("region");
+                        .HasColumnName("region")
+                        .UseCollation("case_insensitive");
 
                     b.HasKey("Id")
                         .HasName("pk_transformers");
@@ -267,11 +270,17 @@ namespace TransformerMonitor.Data.Migrations
                     b.HasIndex("Health", "Id")
                         .HasDatabaseName("ix_transformers_health_id");
 
+                    NpgsqlIndexBuilderExtensions.IncludeProperties(b.HasIndex("Health", "Id"), new[] { "Name", "Region" });
+
                     b.HasIndex("Name", "Id")
                         .HasDatabaseName("ix_transformers_name_id");
 
+                    NpgsqlIndexBuilderExtensions.IncludeProperties(b.HasIndex("Name", "Id"), new[] { "Region", "Health" });
+
                     b.HasIndex("Region", "Id")
                         .HasDatabaseName("ix_transformers_region_id");
+
+                    NpgsqlIndexBuilderExtensions.IncludeProperties(b.HasIndex("Region", "Id"), new[] { "Name", "Health" });
 
                     b.ToTable("transformers", null, t =>
                         {

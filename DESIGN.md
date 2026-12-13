@@ -68,3 +68,4 @@ Each is recorded with the value from the file (see README, Import). Kept as they
 - Import over several connections, each transformer always on the same one (`assetId % N`). The hourly file of 100,000 transformers took 2.4–2.5 s with one and 1.6–1.7 s with two, on 2 CPUs.
 - Skip files still being written: the sender is a third party, and Linux does not lock a file being written. Take only files unchanged for `MinFileAge`, as Apache Camel's `readLockMinAge` does. Today a half-written file fails, and the next run imports it whole.
 - Add `array_ndims(voltages) = 1` to `ck_voltage_days_hours`, which checks only the first dimension.
+- Normalize `name` and `region` (e.g. `lower(...)` copies) so search needs no case-insensitive collation and runs as a plain LIKE. Under the collation, the first search page for "oak" took 126 ms instead of 13 ms (100,000 transformers, 2 CPU / 4 GB).

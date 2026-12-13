@@ -1,4 +1,10 @@
-using TransformerMonitor.Api.Health;
+using System.Text.Json.Serialization;
+using Microsoft.Extensions.Options;
+using TransformerMonitor.Api;
+using TransformerMonitor.Api.HealthChecks;
+using TransformerMonitor.Api.Meta;
+using TransformerMonitor.Api.Transformers;
+using TransformerMonitor.Api.Voltage;
 using TransformerMonitor.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,10 +12,47 @@ builder.Services.AddAppDbContext(builder.Configuration);
 builder.Services.AddVoltagePartitions(builder.Configuration);
 builder.Services.AddHealthChecks().AddCheck<PartitionsHealthCheck>("partitions");
 
+// Invalid limits stop the app when it starts.
+builder.Services.AddOptions<LimitOptions>()
+    .Bind(builder.Configuration.GetSection(LimitOptions.SectionName))
+    .ValidateDataAnnotations()
+    .Validate(limits => limits.DefaultPageSize <= limits.MaxPageSize,
+        "Limits:DefaultPageSize must not be larger than Limits:MaxPageSize.")
+    .ValidateOnStart();
+builder.Services.AddSingleton(provider => provider.GetRequiredService<IOptions<LimitOptions>>().Value);
+
+// The checks of the requests. They hold only the limits, so one instance serves all requests.
+builder.Services.AddSingleton<TransformersRequestValidator>();
+builder.Services.AddSingleton<VoltageRequestValidator>();
+
+// The database queries of the endpoints, one class per feature, each with the request's AppDbContext.
+builder.Services.AddScoped<TransformerQueries>();
+builder.Services.AddScoped<VoltageQueries>();
+builder.Services.AddScoped<MetaQueries>();
+
+// Enums by name, e.g. "Good" and "Day", in responses and in the OpenAPI document.
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+// Errors as problem details (RFC 9457). An unhandled exception gives a 500 without its message.
+builder.Services.AddProblemDetails();
+builder.Services.AddOpenApi();
+
 var app = builder.Build();
+app.UseExceptionHandler();
+// A request the endpoint cannot bind, e.g. a missing bucket or bucket=day instead of Day, gets an empty 400
+// from ASP.NET Core; this gives it a problem details body. The log says which parameter, at Debug level.
+app.UseStatusCodePages();
 
 // The body is only the status: 200 for Healthy and Degraded, 503 for Unhealthy. What is wrong
 // goes to the log, so the response never shows database errors.
 app.MapHealthChecks("/health");
+
+// The API description at /openapi/v1.json, in every environment: it is the API's documentation.
+app.MapOpenApi();
+
+var api = app.MapGroup("/api");
+api.MapTransformers();
+api.MapVoltage();
+api.MapMeta();
 
 app.Run();

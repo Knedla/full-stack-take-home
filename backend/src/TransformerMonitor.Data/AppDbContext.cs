@@ -9,6 +9,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     // docker compose, the apps and the design-time factory must all use the same name.
     public const string ConnectionStringName = "Default";
 
+    // ICU collation that ignores case (strength 2: accents still count). On a column, every comparison
+    // ignores case, so a plain Contains finds "Oakham" for "oak", and EF escapes %, _ and \ in it.
+    private const string CaseInsensitiveCollation = "case_insensitive";
+
     public DbSet<Transformer> Transformers => Set<Transformer>();
     public DbSet<VoltageDay> VoltageDays => Set<VoltageDay>();
     public DbSet<ImportFile> ImportFiles => Set<ImportFile>();
@@ -27,6 +31,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasPostgresExtension("pg_trgm");
+        modelBuilder.HasCollation(CaseInsensitiveCollation, locale: "und-u-ks-level2", provider: "icu",
+            deterministic: false);
 
         modelBuilder.Entity<Transformer>(b =>
         {
@@ -35,12 +41,20 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             // Id is the assetId from the file, not generated.
             b.Property(x => x.Id).ValueGeneratedNever();
 
-            // Sorting and filtering in the table; id keeps the order of pages stable.
-            b.HasIndex(x => new { x.Name, x.Id });
-            b.HasIndex(x => new { x.Region, x.Id });
-            b.HasIndex(x => new { x.Health, x.Id });
+            // Search, filtering and sorting by name and region ignore case, and the region list has each region
+            // once. So does the importer's check whether a transformer changed: a name or region that differs
+            // only in case is the same.
+            b.Property(x => x.Name).UseCollation(CaseInsensitiveCollation);
+            b.Property(x => x.Region).UseCollation(CaseInsensitiveCollation);
 
-            // Search by any part of the name (ILIKE '%...%').
+            // Sorting and filtering in the table; id keeps the order of pages stable. Each index includes the
+            // table's other columns, so a page is read from the index alone (index-only scan), also the rows
+            // its offset skips.
+            b.HasIndex(x => new { x.Name, x.Id }).IncludeProperties(x => new { x.Region, x.Health });
+            b.HasIndex(x => new { x.Region, x.Id }).IncludeProperties(x => new { x.Name, x.Health });
+            b.HasIndex(x => new { x.Health, x.Id }).IncludeProperties(x => new { x.Name, x.Region });
+
+            // Search by any part of the name (LIKE '%...%', case ignored by the column's collation).
             b.HasIndex(x => x.Name)
                 .HasDatabaseName("ix_transformers_name_trgm")
                 .HasMethod("gin")
