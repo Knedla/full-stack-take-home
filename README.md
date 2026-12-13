@@ -81,8 +81,10 @@ cd backend
 dotnet test
 ```
 
-The first run pulls the `postgres:18` image. Each test gets a database of its own, copied from a template that the
-migrations build once per run, so the tests run in parallel without seeing each other's data.
+The first run pulls the `postgres:18` image. The migrations build a template database once per run, and every
+database a test uses is a copy of it, so the tests run in parallel without seeing each other's data. A Data or
+Importer test gets a database of its own. An Api test class gets one for all its tests: it is filled once, when
+the first test starts, and its tests only read it.
 
 To run some of them, filter by name:
 
@@ -108,3 +110,28 @@ What the tests in `backend/tests/TransformerMonitor.Tests/Data` check:
 - **When a run goes wrong.** A run that waits too long for a lock, or is stopped during VACUUM, leaves nothing half
   done, and the next run finishes the work. Two runs at once create each month and build each index once.
 - **Options.** An invalid partition option stops the application when it starts.
+
+The tests in `backend/tests/TransformerMonitor.Tests/Importer` run the importer over a folder of JSON files, as one
+run of it does. What they check:
+
+- **No duplicates.** The same file again is skipped. A changed file adds only its new hours: an hour that already
+  has a reading keeps it, and the other voltage is recorded as a conflict. Each file counts its readings as added,
+  the same or conflicting.
+- **Bad records.** One of each problem found in the sample data: a voltage that is not a number, an hour twice with
+  the same voltage and with another one, health with spaces, a missing region and a transformer twice. Spaces
+  around a name and two spaces inside a region are fixed too. Each record is skipped or fixed as
+  `DESIGN.md` (Data problems) describes, and reported with the value from the file and how it was handled.
+- **UTC hours.** A reading lands at its UTC day and hour, also one with an offset such as `+02:00`.
+
+The tests in `backend/tests/TransformerMonitor.Tests/Api` send HTTP requests to the Api, which
+`WebApplicationFactory` runs in memory over a database with rows written for each case. What they check:
+
+- **Search and filters.** The search ignores case, and `_` in it matches only itself. The region and health filters
+  narrow the search, and the total counts what they leave.
+- **Paging.** Rows with the same value in the sort column are ordered by id, so each row is on exactly one page.
+- **Hour chart.** The points are the hours with a reading from `from` up to `to`, which is left out, also across
+  midnight. An hour without a reading has no point. There is a series for each id that is a transformer, in the
+  order of the request.
+- **Day chart.** The points end on the day before `to`, and the average of a day divides by its number of readings.
+- **Limits.** A request one step over a limit (page size, transformers, time range) gets a 400 that names the
+  parameter.
