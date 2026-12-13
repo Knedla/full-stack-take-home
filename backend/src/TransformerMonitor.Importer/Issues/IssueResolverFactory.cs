@@ -24,6 +24,8 @@ public static class IssueResolverFactory
         ImportIssueReason.DuplicateTransformer => KeepItem,
         ImportIssueReason.InvalidRegion => StoreWithoutValue,
         ImportIssueReason.InvalidReadings => StoreWithoutValue,
+        ImportIssueReason.RegionNormalized => UseFixedValue,
+        ImportIssueReason.NameNormalized => UseFixedValue,
         ImportIssueReason.MalformedReading => SkipReading,
         ImportIssueReason.InvalidTimestamp => SkipReading,
         ImportIssueReason.TimestampNotOnHour => SkipReading,

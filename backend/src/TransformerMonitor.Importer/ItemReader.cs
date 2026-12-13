@@ -66,9 +66,11 @@ internal sealed partial class ItemReader(DateTime oldestHour, DateTime latestHou
 
         // Each step runs only while no resolver has skipped the item.
         if (!item.Skipped)
-            ReadText(element, item, NameProperty, ImportIssueReason.InvalidName, name => item.Name = name);
+            ReadText(element, item, NameProperty, ImportIssueReason.InvalidName, ImportIssueReason.NameNormalized,
+                name => item.Name = name);
         if (!item.Skipped)
-            ReadText(element, item, RegionProperty, ImportIssueReason.InvalidRegion, region => item.Region = region);
+            ReadText(element, item, RegionProperty, ImportIssueReason.InvalidRegion, ImportIssueReason.RegionNormalized,
+                region => item.Region = region);
         if (!item.Skipped)
             ReadHealth(element, item);
         if (!item.Skipped)
@@ -79,17 +81,26 @@ internal sealed partial class ItemReader(DateTime oldestHour, DateTime latestHou
         return item;
     }
 
-    // Name and region: stored when valid, otherwise reported (102, 106).
-    private static void ReadText(JsonElement element, ItemDraft item, string property, ImportIssueReason reason,
-        Action<string?> store)
+    // Name and region: stored when valid, otherwise reported (102, 106). A text that TextNormalizer changes is
+    // fixed and reported (109, 108). Compared by value: the normalizer may return a new string with the same text.
+    private static void ReadText(JsonElement element, ItemDraft item, string property, ImportIssueReason invalid,
+        ImportIssueReason normalized, Action<string?> store)
     {
-        if (TryGetText(element, property, out var text))
+        if (!TryGetText(element, property, out var text))
+        {
+            ReportItem(item, invalid, IssueValue.Of(element, property), storeWithoutValue: () => store(null));
+            return;
+        }
+        var fixedText = TextNormalizer.Normalize(text);
+        if (fixedText == text)
             store(text);
         else
-            ReportItem(item, reason, IssueValue.Of(element, property), storeWithoutValue: () => store(null));
+            ReportItem(item, normalized, IssueValue.Of(element, property),
+                storeWithoutValue: () => store(null), useFixedValue: () => store(fixedText));
     }
 
-    // Health: one of the five names. White space around it or another letter case is fixed and reported (104).
+    // Health: one of the five names. A text that TextNormalizer changes or another letter case is fixed and
+    // reported (104).
     private static void ReadHealth(JsonElement element, ItemDraft item)
     {
         if (!element.TryGetProperty(HealthProperty, out var value) || !TryGetString(value, out var text))
@@ -97,7 +108,7 @@ internal sealed partial class ItemReader(DateTime oldestHour, DateTime latestHou
                 storeWithoutValue: () => item.Health = null);
         else if (HealthByName.TryGetValue(text, out var health))
             item.Health = health;
-        else if (HealthByNameIgnoringCase.TryGetValue(text.Trim(), out var fixedHealth))
+        else if (HealthByNameIgnoringCase.TryGetValue(TextNormalizer.Normalize(text), out var fixedHealth))
             ReportItem(item, ImportIssueReason.HealthNormalized, IssueValue.Of(value),
                 storeWithoutValue: () => item.Health = null, useFixedValue: () => item.Health = fixedHealth);
         else

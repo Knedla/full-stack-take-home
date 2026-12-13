@@ -78,7 +78,8 @@ public class ImportTests(PostgresFixture postgres) : DatabaseTest(postgres)
     {
         // The problems found in sampledata.json, one of each (DESIGN.md, Data problems): a voltage that is not a
         // number, an hour twice with the same voltage and with another one, health with spaces, region null, and a
-        // transformer twice, identical (223 in the sample, 2 here).
+        // transformer twice, identical (223 in the sample, 2 here). Not in the sample: a name with spaces around it
+        // and a region with two spaces inside (3).
         using var source = new SourceFolder();
         source.Write("problems.json", """
             [
@@ -94,19 +95,26 @@ public class ImportTests(PostgresFixture postgres) : DatabaseTest(postgres)
                 ]
               },
               {
-                "assetId": 2, "name": "T2", "region": "York", "health": "Good",
+                "assetId": 2, "name": "T2", "region": "New York", "health": "Good",
                 "voltageReadings": [{ "timestamp": "2026-08-01T00:00:00Z", "voltage": "33000" }]
               },
               {
-                "assetId": 2, "name": "T2", "region": "York", "health": "Good",
+                "assetId": 2, "name": "T2", "region": "New York", "health": "Good",
                 "voltageReadings": [{ "timestamp": "2026-08-01T00:00:00Z", "voltage": "33000" }]
+              },
+              {
+                "assetId": 3, "name": " T3 ", "region": " North  York ", "health": "Good",
+                "voltageReadings": []
               }
             ]
             """);
         await ImportAsync(source);
 
-        // Stored. Health 5 is Excellent, without the spaces, and 4 is Good.
-        Assert.Equal([(1, "T1", null, 5), (2, "T2", "York", 4)], await TransformersAsync());
+        // Stored. Health 5 is Excellent, without the spaces, and 4 is Good. Name and region of 3 without the spaces
+        // around them, and with one space inside. New York already has one space: stored as it is and not reported,
+        // even though the normalizer returns a new string for it.
+        Assert.Equal([(1, "T1", null, 5), (2, "T2", "New York", 4), (3, "T3", "North York", 4)],
+            await TransformersAsync());
         // 01:00 has no number, 02:00 is stored once, and 03:00 keeps the first of its two voltages.
         Assert.Equal([(0, 34000), (2, 34200), (3, 34300)], await HoursAsync(1, August1));
         Assert.Equal([(0, 33000)], await HoursAsync(2, August1));
@@ -117,6 +125,8 @@ public class ImportTests(PostgresFixture postgres) : DatabaseTest(postgres)
             (1, 104, "\" Excellent \"", "UseFixedValueResolver"),
             (1, 106, "null", "StoreWithoutValueResolver"),
             (3, 105, "2", "KeepItemResolver"),     // the value is the item that had transformer 2 first
+            (4, 108, "\" North  York \"", "UseFixedValueResolver"),
+            (4, 109, "\" T3 \"", "UseFixedValueResolver"),
         ], await IssuesAsync());
         Assert.Equal(
         [

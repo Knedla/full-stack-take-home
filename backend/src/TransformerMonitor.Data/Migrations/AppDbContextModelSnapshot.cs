@@ -189,7 +189,7 @@ namespace TransformerMonitor.Data.Migrations
 
                     b.ToTable("import_issues", null, t =>
                         {
-                            t.HasCheckConstraint("ck_import_issues_reason", "reason IN (100, 101, 102, 103, 104, 105, 106, 107)");
+                            t.HasCheckConstraint("ck_import_issues_reason", "reason IN (100, 101, 102, 103, 104, 105, 106, 107, 108, 109)");
                         });
                 });
 
