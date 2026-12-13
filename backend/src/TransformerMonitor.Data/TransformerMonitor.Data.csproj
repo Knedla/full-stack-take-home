@@ -17,8 +17,4 @@
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
   </ItemGroup>
 
-  <ItemGroup>
-    <InternalsVisibleTo Include="TransformerMonitor.Tests" />
-  </ItemGroup>
-
 </Project>

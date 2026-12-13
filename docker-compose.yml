@@ -1,6 +1,7 @@
-# The connection string of every .NET service, set once.
+# The connection string of every .NET service, set once. GSS is off because the database takes a password, not
+# Kerberos; otherwise Npgsql tries to load libgssapi_krb5.so.2, which the .NET runtime image lacks, and logs that.
 x-database: &database
-  ConnectionStrings__Default: Host=db;Port=5432;Database=transformers;Username=postgres;Password=postgres
+  ConnectionStrings__Default: Host=db;Port=5432;Database=transformers;Username=postgres;Password=postgres;GSS Encryption Mode=Disable
 
 services:
   db:
@@ -38,6 +39,32 @@ services:
     environment: *database
     depends_on:
       migrator:
+        condition: service_completed_successfully
+
+  # Imports the JSON files in IMPORT_FOLDER (default ./data) once the partitions exist, then exits. The files stay
+  # where they are: a later run recognizes them by their content and skips them.
+  importer:
+    build:
+      context: ./backend
+      dockerfile: src/TransformerMonitor.Importer/Dockerfile
+    environment:
+      <<: *database
+      Import__SourceFolder: /import
+    volumes:
+      - ${IMPORT_FOLDER:-./data}:/import:ro
+    depends_on:
+      partition-maintenance:
+        condition: service_completed_successfully
+
+  # Closes the months that ended once the import is done, then exits: their indexes are built on the imported data.
+  partition-close:
+    build:
+      context: ./backend
+      dockerfile: src/TransformerMonitor.PartitionMaintenance/Dockerfile
+    command: ["close"]
+    environment: *database
+    depends_on:
+      importer:
         condition: service_completed_successfully
 
 volumes:

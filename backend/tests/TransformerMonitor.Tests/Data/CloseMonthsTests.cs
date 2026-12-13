@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Time.Testing;
 using Npgsql;
+using TransformerMonitor.Data;
 using TransformerMonitor.Data.Partitions;
 
 namespace TransformerMonitor.Tests.Data;
@@ -123,7 +124,7 @@ public class CloseMonthsTests(PostgresFixture postgres) : DatabaseTest(postgres)
 
         // The test holds the closing lock, as a third run would. A lock on September instead would not line
         // the two runs up: a VACUUM queues behind an index build that waits for that lock.
-        await using (await HoldLockAsync($"SELECT pg_advisory_xact_lock({VoltagePartitions.CloseLockKey})"))
+        await using (await HoldLockAsync($"SELECT pg_advisory_xact_lock({AdvisoryLockKeys.ClosePartitions})"))
         {
             first = new VoltagePartitions(firstDb, options, time).CloseMonthsAsync(Ct);
             second = new VoltagePartitions(secondDb, options, time).CloseMonthsAsync(Ct);

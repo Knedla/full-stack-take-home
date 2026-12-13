@@ -10,8 +10,12 @@ namespace TransformerMonitor.Tests.Data;
 // The rules of voltage_days, on months that VoltagePartitions made, as in production.
 public class VoltageDaysTableTests(PostgresFixture postgres) : DatabaseTest(postgres)
 {
-    // Readings with decimals: the day sum is added in double precision, so it is exact.
+    // Readings with decimals. As real they are 33012.69921875, 33005.1015625 and 32998.3984375.
     private const float H0 = 33012.7f, H1 = 33005.1f, H2 = 32998.4f;
+
+    // Their day sums, added in double precision, so they are exact.
+    // Added as real, they would be 66011.09375 and 99016.1953125.
+    private const double SumH0H2 = 66011.09765625, SumH0H1H2 = 99016.19921875;
 
     // The day of every row here: the first of the one month InitializeAsync creates from OldestMonth.
     private static readonly DateOnly TestDay = new(2026, 12, 1);
@@ -32,10 +36,10 @@ public class VoltageDaysTableTests(PostgresFixture postgres) : DatabaseTest(post
     public async Task The_day_values_skip_a_missing_hour_and_follow_when_it_is_filled()
     {
         await ExecuteAsync(Invariant($"INSERT INTO voltage_days (transformer_id, day, voltages) VALUES ({TestTransformerId}, '{TestDay:O}', '{{{H0},NULL,{H2}}}')"));
-        Assert.Equal(((double)H0 + H2, H2, H0, (short)2), await DayValuesAsync());
+        Assert.Equal((SumH0H2, H2, H0, (short)2), await DayValuesAsync());
 
         await ExecuteAsync(Invariant($"UPDATE voltage_days SET voltages[2] = {H1} WHERE transformer_id = {TestTransformerId} AND day = '{TestDay:O}'"));
-        Assert.Equal(((double)H0 + H1 + H2, H2, H0, (short)3), await DayValuesAsync());
+        Assert.Equal((SumH0H1H2, H2, H0, (short)3), await DayValuesAsync());
     }
 
     [Theory]
@@ -75,7 +79,7 @@ public class VoltageDaysTableTests(PostgresFixture postgres) : DatabaseTest(post
         }
 
         // EF reads the day values back when it writes the row.
-        Assert.Equal(((double)H0 + H2, H2, H0, (short)2), (day.VoltageSum, day.VoltageMin, day.VoltageMax, day.ReadingCount));
+        Assert.Equal((SumH0H2, H2, H0, (short)2), (day.VoltageSum, day.VoltageMin, day.VoltageMax, day.ReadingCount));
         // In SQL the reading at hour h is voltages[h + 1].
         Assert.Equal(H0, await ScalarAsync<float>("SELECT voltages[1] FROM voltage_days"));
         Assert.True(await ScalarAsync<bool>("SELECT voltages[2] IS NULL FROM voltage_days"));
@@ -88,7 +92,7 @@ public class VoltageDaysTableTests(PostgresFixture postgres) : DatabaseTest(post
 
             stored.Voltages[1] = H1;
             await db.SaveChangesAsync(Ct);
-            Assert.Equal(((double)H0 + H1 + H2, H2, H0, (short)3), (stored.VoltageSum, stored.VoltageMin, stored.VoltageMax, stored.ReadingCount));
+            Assert.Equal((SumH0H1H2, H2, H0, (short)3), (stored.VoltageSum, stored.VoltageMin, stored.VoltageMax, stored.ReadingCount));
         }
     }
 

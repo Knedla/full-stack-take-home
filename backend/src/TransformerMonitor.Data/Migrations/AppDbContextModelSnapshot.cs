@@ -23,6 +23,60 @@ namespace TransformerMonitor.Data.Migrations
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "pg_trgm");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("TransformerMonitor.Data.Entities.ImportConflict", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("At")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("at");
+
+                    b.Property<int>("ImportFileId")
+                        .HasColumnType("integer")
+                        .HasColumnName("import_file_id");
+
+                    b.Property<int>("ItemNo")
+                        .HasColumnType("integer")
+                        .HasColumnName("item_no");
+
+                    b.Property<float>("KeptVoltage")
+                        .HasColumnType("real")
+                        .HasColumnName("kept_voltage");
+
+                    b.Property<short>("Reason")
+                        .HasColumnType("smallint")
+                        .HasColumnName("reason");
+
+                    b.Property<float>("RejectedVoltage")
+                        .HasColumnType("real")
+                        .HasColumnName("rejected_voltage");
+
+                    b.Property<string>("Resolution")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("resolution");
+
+                    b.Property<int>("TransformerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("transformer_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_import_conflicts");
+
+                    b.HasIndex("ImportFileId")
+                        .HasDatabaseName("ix_import_conflicts_import_file_id");
+
+                    b.ToTable("import_conflicts", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_import_conflicts_reason", "reason IN (206, 207)");
+                        });
+                });
+
             modelBuilder.Entity("TransformerMonitor.Data.Entities.ImportFile", b =>
                 {
                     b.Property<int>("Id")
@@ -49,9 +103,29 @@ namespace TransformerMonitor.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("first_reading_at");
 
+                    b.Property<int>("ItemsDone")
+                        .HasColumnType("integer")
+                        .HasColumnName("items_done");
+
                     b.Property<DateTime?>("LastReadingAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("last_reading_at");
+
+                    b.Property<string>("ProcessedFileName")
+                        .HasColumnType("text")
+                        .HasColumnName("processed_file_name");
+
+                    b.Property<long>("ReadingsAdded")
+                        .HasColumnType("bigint")
+                        .HasColumnName("readings_added");
+
+                    b.Property<long>("ReadingsConflicting")
+                        .HasColumnType("bigint")
+                        .HasColumnName("readings_conflicting");
+
+                    b.Property<long>("ReadingsSame")
+                        .HasColumnType("bigint")
+                        .HasColumnName("readings_same");
 
                     b.Property<byte[]>("Sha256")
                         .IsRequired()
@@ -85,11 +159,6 @@ namespace TransformerMonitor.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("asset_id");
 
-                    b.Property<string>("Example")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("example");
-
                     b.Property<int>("ImportFileId")
                         .HasColumnType("integer")
                         .HasColumnName("import_file_id");
@@ -98,13 +167,18 @@ namespace TransformerMonitor.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("item_no");
 
-                    b.Property<int>("Occurrences")
-                        .HasColumnType("integer")
-                        .HasColumnName("occurrences");
-
                     b.Property<short>("Reason")
                         .HasColumnType("smallint")
                         .HasColumnName("reason");
+
+                    b.Property<string>("Resolution")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("resolution");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("text")
+                        .HasColumnName("value");
 
                     b.HasKey("Id")
                         .HasName("pk_import_issues");
@@ -115,7 +189,51 @@ namespace TransformerMonitor.Data.Migrations
 
                     b.ToTable("import_issues", null, t =>
                         {
-                            t.HasCheckConstraint("ck_import_issues_reason", "reason IN (100, 101, 102, 103, 104, 105, 200, 201, 202, 203, 204, 205, 206, 207)");
+                            t.HasCheckConstraint("ck_import_issues_reason", "reason IN (100, 101, 102, 103, 104, 105, 106, 107)");
+                        });
+                });
+
+            modelBuilder.Entity("TransformerMonitor.Data.Entities.ImportReadingIssue", b =>
+                {
+                    b.Property<int>("ImportFileId")
+                        .HasColumnType("integer")
+                        .HasColumnName("import_file_id");
+
+                    b.Property<int>("ItemNo")
+                        .HasColumnType("integer")
+                        .HasColumnName("item_no");
+
+                    b.Property<int>("ReadingNo")
+                        .HasColumnType("integer")
+                        .HasColumnName("reading_no");
+
+                    b.Property<short>("Reason")
+                        .HasColumnType("smallint")
+                        .HasColumnName("reason");
+
+                    b.Property<int>("AssetId")
+                        .HasColumnType("integer")
+                        .HasColumnName("asset_id");
+
+                    b.Property<DateTime?>("At")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("at");
+
+                    b.Property<string>("Resolution")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("resolution");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("text")
+                        .HasColumnName("value");
+
+                    b.HasKey("ImportFileId", "ItemNo", "ReadingNo", "Reason")
+                        .HasName("pk_import_reading_issues");
+
+                    b.ToTable("import_reading_issues", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_import_reading_issues_reason", "reason IN (200, 201, 202, 203, 204, 205, 208, 209, 210)");
                         });
                 });
 
@@ -125,12 +243,11 @@ namespace TransformerMonitor.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("id");
 
-                    b.Property<short>("Health")
+                    b.Property<short?>("Health")
                         .HasColumnType("smallint")
                         .HasColumnName("health");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("name");
 
@@ -206,6 +323,16 @@ namespace TransformerMonitor.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("TransformerMonitor.Data.Entities.ImportConflict", b =>
+                {
+                    b.HasOne("TransformerMonitor.Data.Entities.ImportFile", null)
+                        .WithMany()
+                        .HasForeignKey("ImportFileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_import_conflicts_import_files_import_file_id");
+                });
+
             modelBuilder.Entity("TransformerMonitor.Data.Entities.ImportIssue", b =>
                 {
                     b.HasOne("TransformerMonitor.Data.Entities.ImportFile", null)
@@ -214,6 +341,16 @@ namespace TransformerMonitor.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_import_issues_import_files_import_file_id");
+                });
+
+            modelBuilder.Entity("TransformerMonitor.Data.Entities.ImportReadingIssue", b =>
+                {
+                    b.HasOne("TransformerMonitor.Data.Entities.ImportFile", null)
+                        .WithMany()
+                        .HasForeignKey("ImportFileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_import_reading_issues_import_files_import_file_id");
                 });
 #pragma warning restore 612, 618
         }

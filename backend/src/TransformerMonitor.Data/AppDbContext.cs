@@ -13,6 +13,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<VoltageDay> VoltageDays => Set<VoltageDay>();
     public DbSet<ImportFile> ImportFiles => Set<ImportFile>();
     public DbSet<ImportIssue> ImportIssues => Set<ImportIssue>();
+    public DbSet<ImportReadingIssue> ImportReadingIssues => Set<ImportReadingIssue>();
+    public DbSet<ImportConflict> ImportConflicts => Set<ImportConflict>();
+
+    // Where the importer records each reason: 1xx per item, 2xx per reading, and these two per hour.
+    private static readonly ImportIssueReason[] ConflictReasons =
+        [ImportIssueReason.DuplicateDifferentValue, ImportIssueReason.DiffersFromDatabase];
 
     // Naming is part of the model, so it is set here and not in every process that uses the context.
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) =>
@@ -61,16 +67,40 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
         modelBuilder.Entity<ImportIssue>(b =>
         {
-            b.ToTable(t => t.HasCheckConstraint("ck_import_issues_reason", EnumCheck<ImportIssueReason>("reason")));
+            b.ToTable(t => t.HasCheckConstraint("ck_import_issues_reason", EnumCheck("reason", ReasonGroup(1))));
             b.HasOne<ImportFile>().WithMany().HasForeignKey(x => x.ImportFileId);
 
             // One row per file, item and reason. It starts with the foreign key, so it also
             // serves as its index and reads the issues of one file in order.
             b.HasIndex(x => new { x.ImportFileId, x.ItemNo, x.Reason }).IsUnique();
         });
+
+        modelBuilder.Entity<ImportReadingIssue>(b =>
+        {
+            b.ToTable(t => t.HasCheckConstraint("ck_import_reading_issues_reason",
+                EnumCheck("reason", ReasonGroup(2).Except(ConflictReasons))));
+            b.HasOne<ImportFile>().WithMany().HasForeignKey(x => x.ImportFileId);
+
+            // One row per reading and reason, and the only index: it starts with the foreign key, so it also
+            // serves as its index and reads the issues of one file in order.
+            b.HasKey(x => new { x.ImportFileId, x.ItemNo, x.ReadingNo, x.Reason });
+        });
+
+        modelBuilder.Entity<ImportConflict>(b =>
+        {
+            b.ToTable(t => t.HasCheckConstraint("ck_import_conflicts_reason", EnumCheck("reason", ConflictReasons)));
+
+            // EF also indexes the foreign key, which reads the conflicts of one file.
+            b.HasOne<ImportFile>().WithMany().HasForeignKey(x => x.ImportFileId);
+        });
     }
 
-    // "column IN (...)" with every value of the enum, so the check follows the enum.
-    private static string EnumCheck<TEnum>(string column) where TEnum : struct, Enum =>
-        $"{column} IN ({string.Join(", ", Enum.GetValues<TEnum>().Select(v => Convert.ToInt64(v)))})";
+    // "column IN (...)" with every value of the enum, or the given ones, so the check follows the enum.
+    private static string EnumCheck<TEnum>(string column, IEnumerable<TEnum>? values = null)
+        where TEnum : struct, Enum =>
+        $"{column} IN ({string.Join(", ", (values ?? Enum.GetValues<TEnum>()).Select(v => Convert.ToInt64(v)))})";
+
+    // The reasons of one hundred: 1 for 1xx, 2 for 2xx.
+    private static IEnumerable<ImportIssueReason> ReasonGroup(int hundred) =>
+        Enum.GetValues<ImportIssueReason>().Where(reason => (short)reason / 100 == hundred);
 }

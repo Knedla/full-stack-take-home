@@ -9,13 +9,7 @@ namespace TransformerMonitor.Data.Partitions;
 // A closed month has two INCLUDE indexes, so the day and hour charts read it with index-only scans.
 public class VoltagePartitions(AppDbContext db, PartitionOptions options, TimeProvider time)
 {
-    // Keep two maintenance runs from creating, or from closing, the same month at once. Constants, not
-    // configuration: processes with different keys would no longer keep each other out.
-    // CloseLockKey is internal: a test holds it to line two closes up behind it.
-    private const long CreateLockKey = 7001;
-    internal const long CloseLockKey = 7002;
-
-    // These names are already in the database, so they are not configuration either:
+    // These names are already in the database, so they are not configuration:
     // with other names this class would no longer find the existing partitions and indexes.
     public static string PartitionName(DateOnly month) =>
         string.Create(CultureInfo.InvariantCulture, $"{VoltageDay.TableName}_{month:yyyy_MM}");
@@ -101,7 +95,7 @@ public class VoltagePartitions(AppDbContext db, PartitionOptions options, TimePr
     {
         var name = PartitionName(month);
         await using var tx = await db.Database.BeginTransactionAsync(ct);
-        await LockAsync(CreateLockKey, ct);
+        await LockAsync(AdvisoryLockKeys.CreatePartitions, ct);
 
         // Again under the lock: another run may have attached the month in the meantime.
         if ((await PartitionStatesAsync(ct)).ContainsKey(name))
@@ -125,7 +119,7 @@ public class VoltagePartitions(AppDbContext db, PartitionOptions options, TimePr
     {
         var name = PartitionName(month);
         await using var tx = await db.Database.BeginTransactionAsync(ct);
-        await LockAsync(CloseLockKey, ct);
+        await LockAsync(AdvisoryLockKeys.ClosePartitions, ct);
         await ExecuteAsync($"""
             CREATE INDEX IF NOT EXISTS {DayValuesIndexName(name)} ON {name} (transformer_id, day)
                 INCLUDE (voltage_sum, voltage_min, voltage_max, reading_count)
@@ -138,6 +132,7 @@ public class VoltagePartitions(AppDbContext db, PartitionOptions options, TimePr
         await tx.CommitAsync(ct);
     }
 
+    // Keeps two maintenance runs from creating, or from closing, the same month at once.
     // Takes the advisory lock without a limit: only another maintenance run holds it, for seconds.
     // Then limits how long the rest of this transaction waits for the locks of tables the Importer
     // writes to. The end of the transaction releases both.

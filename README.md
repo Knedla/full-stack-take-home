@@ -1,5 +1,75 @@
 # Transformer Monitor
 
+## Run
+
+Needs Docker. From the repository root:
+
+```sh
+docker compose up
+```
+
+This starts PostgreSQL 18 on port 5432 (database `transformers`, user and password `postgres`) and then runs four
+one-shot services, each after the previous one has finished:
+
+1. `migrator` applies the EF Core migrations.
+2. `partition-maintenance` creates the monthly partitions of `voltage_days`, from `Partitions__OldestMonth`
+   (default 2026-08) to 3 months ahead.
+3. `importer` imports the JSON files (see Import).
+4. `partition-close` closes the months that have ended: it vacuums them and builds the indexes the charts read.
+
+`docker compose down -v` deletes the database.
+
+## Import
+
+The import runs once during `docker compose up`, after the partitions exist. It imports every `*.json` file in the
+folder `IMPORT_FOLDER` (default `./data`, which holds `sampledata-small.json`), oldest modification time first. The
+folder is mounted read-only, so the files stay where they are. To import the full sample, copy `sampledata.json`
+into `data/` (git ignores it there), or point `IMPORT_FOLDER` at the folder that holds it:
+
+```sh
+IMPORT_FOLDER=/path/to/folder docker compose up
+```
+
+To import files that arrived later, without restarting the stack (with the same `IMPORT_FOLDER`):
+
+```sh
+docker compose run --rm importer
+```
+
+This runs `migrator` and `partition-maintenance` again first; both change nothing when there is nothing to do.
+
+Importing again creates no duplicates. A file already imported is recognized by the SHA-256 of its content and
+skipped. A reading for an hour that already has one is never written twice. An import that was stopped (Ctrl+C,
+`docker stop`, a crash) goes on after its last written batch on the next run.
+
+Problems in the data do not stop the import. Bad values are fixed or skipped (see DESIGN.md), and each one is
+recorded with the value from the file and how it was resolved:
+
+| Table | What it holds |
+|---|---|
+| `import_files` | one row per file: hash, start and end, error, readings added, same and conflicting |
+| `import_issues` | problems of a transformer item (reasons 1xx) |
+| `import_reading_issues` | problems of a reading (2xx), with its time |
+| `import_conflicts` | an hour with two different voltages: the kept and the rejected value |
+
+The reasons are listed in `backend/src/TransformerMonitor.Data/Entities/ImportIssueReason.cs`. At the end the
+importer logs a summary per file and reason. The same summary from the database:
+
+```sql
+SELECT reason, resolution, count(*) FROM import_reading_issues WHERE import_file_id = 1 GROUP BY 1, 2;
+```
+
+Settings, as environment variables:
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `Import__SourceFolder` | `/import` in compose, where `IMPORT_FOLDER` is mounted | folder the files are read from |
+| `Import__ProcessedFolder` | empty | if set, imported files are moved there |
+| `Import__BatchRows` | 5,000 (100–10,000) | rows written per transaction |
+| `Partitions__OldestMonth` | 2026-08-01 | readings before it are refused and reported |
+
+Exit codes: 0 every file imported (or another import was already running), 1 a file failed, 2 wrong command line.
+
 ## Tests
 
 The backend tests need the .NET 10 SDK and a running Docker. They start a PostgreSQL 18 container of their own with
