@@ -37,3 +37,6 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# The API client, generated from openapi.json by `npm run api:generate`
+/src/api/generated/

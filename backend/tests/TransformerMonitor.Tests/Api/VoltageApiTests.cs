@@ -42,7 +42,7 @@ public class VoltageApiTests(PostgresFixture postgres, ApiFixture api) : ApiTest
         var series = Assert.Single(chart.Series);
         Assert.Equal(
             [
-                new VoltagePoint(Utc(2026, 8, 2), 34000, 33000, 35000, 23),
+                new VoltagePoint(Utc(2026, 8, 2), 34020, 33000, 35000, 23),
                 new VoltagePoint(Utc(2026, 8, 3), 34500, 34000, 35000, 24),
             ],
             series.Points);
@@ -69,9 +69,10 @@ public class VoltageApiTests(PostgresFixture postgres, ApiFixture api) : ApiTest
             Day(22, new(2026, 8, 1), Hours((23, 35023))),
             // T31: August 1 to 4; the chart asks for August 2 and 3.
             Day(31, new(2026, 8, 1), [.. Enumerable.Repeat<float?>(30000, 24)]),
-            // 23 readings, none at 23:00: 33,000 and 35,000, then 34,000 for 21 hours. Their sum is 782,000, so the
-            // average is 34,000; divided by 24 it would be 32,583.33.
-            Day(31, new(2026, 8, 2), [33000, 35000, .. Enumerable.Repeat<float?>(34000, 21), null]),
+            // 23 readings, none at 23:00: 33,000, 35,000 and 34,460, then 34,000 for 20 hours. Their sum is 782,460,
+            // so the average is 34,020. Divided by 24 it would be 32,602.50, and halfway between the minimum and the
+            // maximum is 34,000.
+            Day(31, new(2026, 8, 2), [33000, 35000, 34460, .. Enumerable.Repeat<float?>(34000, 20), null]),
             // 24 readings: 34,000 and 35,000, then 34,500 for 22 hours. Their sum is 828,000, the average 34,500.
             Day(31, new(2026, 8, 3), [34000, 35000, .. Enumerable.Repeat<float?>(34500, 22)]),
             Day(31, new(2026, 8, 4), [.. Enumerable.Repeat<float?>(36000, 24)]));

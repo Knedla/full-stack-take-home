@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.Options;
 using TransformerMonitor.Api;
@@ -8,7 +9,10 @@ using TransformerMonitor.Api.Voltage;
 using TransformerMonitor.Data;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddAppDbContext(builder.Configuration);
+// The Debug build runs this file through GetDocument.Insider to write the OpenAPI document (see the csproj). That run has
+// no connection string and needs no database, so the database is left out of it.
+if (Assembly.GetEntryAssembly()?.GetName().Name != "GetDocument.Insider")
+    builder.Services.AddAppDbContext(builder.Configuration);
 builder.Services.AddVoltagePartitions(builder.Configuration);
 builder.Services.AddHealthChecks().AddCheck<PartitionsHealthCheck>("partitions");
 
@@ -30,9 +34,13 @@ builder.Services.AddScoped<TransformerQueries>();
 builder.Services.AddScoped<VoltageQueries>();
 builder.Services.AddScoped<MetaQueries>();
 
-// Enums by name, e.g. "Good" and "Day", in responses and in the OpenAPI document.
+// Enums by name, e.g. "Good" and "Day", in responses and in the OpenAPI document. Numbers only as JSON numbers: the web
+// default also reads "5" as a number, and the OpenAPI document then types every number as "integer or string".
 builder.Services.ConfigureHttpJsonOptions(options =>
-    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+{
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict;
+});
 // Errors as problem details (RFC 9457). An unhandled exception gives a 500 without its message.
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
