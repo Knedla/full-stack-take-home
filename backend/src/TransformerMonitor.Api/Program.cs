@@ -1,5 +1,7 @@
 using System.Reflection;
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Options;
 using TransformerMonitor.Api;
 using TransformerMonitor.Api.HealthChecks;
@@ -14,7 +16,13 @@ var builder = WebApplication.CreateBuilder(args);
 if (Assembly.GetEntryAssembly()?.GetName().Name != "GetDocument.Insider")
     builder.Services.AddAppDbContext(builder.Configuration);
 builder.Services.AddVoltagePartitions(builder.Configuration);
-builder.Services.AddHealthChecks().AddCheck<PartitionsHealthCheck>("partitions");
+builder.Services.AddHealthChecks()
+    // Liveness: the process answers. No database, so a database outage takes the API out of traffic, but does not
+    // get it restarted.
+    .AddCheck("self", () => HealthCheckResult.Healthy(), tags: ["live"])
+    // Connects to the database (EF Core's CanConnectAsync).
+    .AddDbContextCheck<AppDbContext>("database")
+    .AddCheck<PartitionsHealthCheck>("partitions");
 
 // Invalid limits stop the app when it starts.
 builder.Services.AddOptions<LimitOptions>()
@@ -51,9 +59,12 @@ app.UseExceptionHandler();
 // from ASP.NET Core; this gives it a problem details body. The log says which parameter, at Debug level.
 app.UseStatusCodePages();
 
-// The body is only the status: 200 for Healthy and Degraded, 503 for Unhealthy. What is wrong
-// goes to the log, so the response never shows database errors.
+// Readiness, e.g. for a load balancer: every check. The body is only the status: 200 for Healthy and Degraded, 503
+// for Unhealthy, e.g. while the database cannot be reached. What is wrong goes to the log, so the response never
+// shows database errors.
 app.MapHealthChecks("/health");
+// Liveness, e.g. for restarts: only the checks tagged "live", so only an API that does not answer fails it.
+app.MapHealthChecks("/alive", new HealthCheckOptions { Predicate = check => check.Tags.Contains("live") });
 
 // The API description at /openapi/v1.json, in every environment: it is the API's documentation.
 app.MapOpenApi();

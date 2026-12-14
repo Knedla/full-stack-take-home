@@ -1,0 +1,5 @@
+# Installed and built inside the image. The host's node_modules holds binaries for the host's system.
+node_modules
+dist
+# Generated inside the image from openapi.json.
+src/api/generated

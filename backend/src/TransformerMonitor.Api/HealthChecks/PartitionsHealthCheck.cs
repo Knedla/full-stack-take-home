@@ -6,8 +6,8 @@ namespace TransformerMonitor.Api.HealthChecks;
 
 // Reports months that should already have a partition, before an import fails on them.
 // Degraded, not Unhealthy: the API still serves the data that is there, and a 503 would take it out of
-// service or get it restarted, which creates no month. A database that cannot be reached throws, and
-// that is reported as Unhealthy.
+// service, which creates no month. A database that cannot be reached throws, and that is reported as
+// Unhealthy.
 public class PartitionsHealthCheck(VoltagePartitions partitions) : IHealthCheck
 {
     public async Task<HealthCheckResult> CheckHealthAsync(

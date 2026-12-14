@@ -80,5 +80,16 @@ services:
       partition-close:
         condition: service_completed_successfully
 
+  # Serves the page on http://localhost:8081 once the API runs. nginx passes the page's requests to /api on to the
+  # API, as the Vite dev server does.
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "8081:8080"
+    depends_on:
+      api:
+        condition: service_started
+
 volumes:
   db-data:
